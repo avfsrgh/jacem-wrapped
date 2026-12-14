@@ -4,56 +4,35 @@ include 'koneksi.php';
 $message = "";
 
 //upload
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['media_file'])) {
-    $title = trim($_POST['title']);
-    $file = $_FILES['media_file'];
+if ($isVercel) {
+    // Vercel read-only filesystem: encode file (maks 5MB) ke Data URI
+    $mimeType = mime_content_type($fileTmpName) ?: ($fileExt === 'mp3' ? 'audio/mpeg' : "image/$fileExt");
+    $storedValue = 'data:' . $mimeType . ';base64,' . base64_encode(file_get_contents($fileTmpName));
 
-    $fileName = $file['name'];
-    $fileTmpName = $file['tmp_name'];
-    $fileSize = $file['size'];
-    $fileError = $file['error'];
+    $stmt = $pdo->prepare("INSERT INTO assets_latihan1 (title, file_name, file_type, file_size) VALUES (?, ?, ?, ?)");
+    $stmt->execute([$title, $storedValue, $fileExt, $fileSize]);
+    $message = "<div class='bg-green-500/20 backdrop-blur-md border border-green-500/50 text-green-300 p-4 rounded-lg mb-6 shadow-lg'>Aset multimedia berhasil diunggah!</div>";
+} else {
+    $newFileName = uniqid('media_', true) . '.' . $fileExt;
+    $uploadDir = 'uploads/';
 
-    //eksistensi yg diizinkan gambar dan audio untuk keperluan game/web
-    $allowedImage = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-    $allowedAudio = ['mp3', 'wav', 'ogg'];
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
 
-    $fileExt = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+    $fileDestination = $uploadDir . $newFileName;
 
-    if ($fileError === 0) {
-        if (in_array($fileExt, array_merge($allowedImage, $allowedAudio))) {
-            //batasan ukuran contoh max 5mb untuk optimasi jaringan
-            if ($fileSize <= 5 * 1024 * 1024) {
-                //buat nama file unik untuk menghindari bentrok
-                $newFileName = uniqid('media_', true) . '.' . $fileExt;
-                $uploadDir = 'uploads/';
-
-                if (!is_dir($uploadDir)) {
-                    mkdir($uploadDir, 0777, true);
-                }
-
-                $fileDestination = $uploadDir . $newFileName;
-
-                if (move_uploaded_file($fileTmpName, $fileDestination)) {
-                    //simpan ke database
-                    $stmt = $pdo->prepare("INSERT INTO assets (title, file_name, file_type, file_size) VALUES (?, ?, ?, ?)");
-                    $stmt->execute([$title, $newFileName, $fileExt, $fileSize]);
-                    $message = "<div class='bg-green-500/20 backdrop-blur-md border border-green-500/50 text-green-300 p-4 rounded-lg mb-6 shadow-lg'>Aset multimedia berhasil diunggah!</div>";
-                } else {
-                    $message = "<div class='bg-red-500/20 backdrop-blur-md border border-red-500/50 text-red-300 p-4 rounded-lg mb-6 shadow-lg'>Gagal mengunggah file!</div>";
-                }
-            } else {
-                $message = "<div class='bg-red-500/20 backdrop-blur-md border border-red-500/50 text-red-300 p-4 rounded-lg mb-6 shadow-lg'>Ukuran file terlalu besar! Maksimal 5MB.</div>";
-            }
-        } else {
-            $message = "<div class='bg-red-500/20 backdrop-blur-md border border-red-500/50 text-red-300 p-4 rounded-lg mb-6 shadow-lg'>Format file tidak didukung! Gunakan Gambar (JPG/PNG) atau Audio (MP3/WAV/OGG).</div>";
-        }
+    if (move_uploaded_file($fileTmpName, $fileDestination)) {
+        $stmt = $pdo->prepare("INSERT INTO assets_latihan1 (title, file_name, file_type, file_size) VALUES (?, ?, ?, ?)");
+        $stmt->execute([$title, $newFileName, $fileExt, $fileSize]);
+        $message = "<div class='bg-green-500/20 backdrop-blur-md border border-green-500/50 text-green-300 p-4 rounded-lg mb-6 shadow-lg'>Aset multimedia berhasil diunggah!</div>";
     } else {
-        $message = "<div class='bg-red-500/20 backdrop-blur-md border border-red-500/50 text-red-300 p-4 rounded-lg mb-6 shadow-lg'>Terjadi kesalahan saat upload file.</div>";
+        $message = "<div class='bg-red-500/20 backdrop-blur-md border border-red-500/50 text-red-300 p-4 rounded-lg mb-6 shadow-lg'>Gagal mengunggah file!</div>";
     }
 }
 
 //Ambil data aset dari database
-$stmt = $pdo->query("SELECT * FROM assets ORDER BY id DESC");
+$stmt = $pdo->query("SELECT * FROM assets_latihan1 ORDER BY id DESC");
 $assets = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -116,7 +95,9 @@ $assets = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <td colspan="6" class="p-6 text-center text-gray-400">Belum ada aset yang diunggah.</td>
                         </tr>
                     <?php else: ?>
-                        <?php $no = 1; foreach ($assets as $asset): ?>
+                        <?php $no = 1; foreach ($assets as $asset): $ext = strtolower($asset['file_type']);
+$rawName = $asset['file_name'];
+$filePath = str_starts_with($rawName, 'data:') ? $rawName : 'uploads/' . htmlspecialchars($rawName); ?>
                             <tr class="hover:bg-white/5 transition border-b border-white/5 last:border-0">
                                 <td class="p-4 text-gray-300"><?= $no++ ?></td>
                                 <td class="p-4">

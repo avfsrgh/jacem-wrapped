@@ -150,8 +150,6 @@ $modules = [
 
         body {
             background-color: var(--background);
-            background-image: radial-gradient(rgba(5, 5, 5, 0.085) 1px, transparent 1px);
-            background-size: 16px 16px;
             color: var(--text-primary);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 16px;
@@ -280,10 +278,13 @@ $modules = [
         }
     </style>
 </head>
-<body class="selection:bg-[#050505] selection:text-[#EDEDED]">
+<body class="relative selection:bg-[#050505] selection:text-[#EDEDED]">
+
+    <!-- Dynamic Monochrome Ordered-Dither & Crosshair Matrix Canvas -->
+    <canvas id="dither-canvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- Top Kinetic Marquee Strip (Obsidian & Pearl) -->
-    <div class="bg-[#050505] text-[#EDEDED] py-2 overflow-hidden border-b border-black/15">
+    <div class="relative z-10 bg-[#050505] text-[#EDEDED] py-2 overflow-hidden border-b border-black/15">
         <div class="animate-marquee font-label uppercase tracking-wider">
             <span class="mx-4">■ JARINGAN CERDAS MULTIMEDIA 2026 WRAPPED</span>
             <span class="mx-4">/</span>
@@ -305,7 +306,7 @@ $modules = [
     </div>
 
     <!-- Landing Page Navbar -->
-    <header class="sticky top-0 z-40 bg-[#E5E5E5]/90 backdrop-blur-md border-b border-black/10">
+    <header class="sticky top-0 z-40 bg-[#E5E5E5]/85 backdrop-blur-md border-b border-black/10">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
             <a href="#hero" class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-[8px] bg-[#050505] text-[#EDEDED] font-label flex items-center justify-center">
@@ -340,7 +341,7 @@ $modules = [
     </header>
 
     <!-- HERO LANDING SECTION + EMBEDDED INTERACTIVE STORY STAGE -->
-    <section id="hero" class="max-w-7xl mx-auto px-6 py-[64px] lg:py-[80px]">
+    <section id="hero" class="relative z-10 max-w-7xl mx-auto px-6 py-[64px] lg:py-[80px]">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             <!-- Left Column: Editorial Landing Copy -->
             <div class="lg:col-span-7 space-y-6 animate-fade-up">
@@ -384,7 +385,7 @@ $modules = [
                     </div>
                     <div class="bg-[#EDEDED] border border-black/10 rounded-[16px] p-4">
                         <span class="font-display text-3xl font-semibold text-[#111827] block leading-none">05</span>
-                        <span class="font-label text-[#4B5563] mt-2 block">AI & WEB GAMES</span>
+                        <span class="font-label text-[#4B5563] mt-2 block">AI &amp; WEB GAMES</span>
                     </div>
                     <div class="bg-[#EDEDED] border border-black/10 rounded-[16px] p-4">
                         <span class="font-display text-3xl font-semibold text-[#111827] block leading-none">100%</span>
@@ -442,7 +443,7 @@ $modules = [
     </section>
 
     <!-- SECTION 01: BENTO HIGHLIGHTS (SYSTEM AGGREGATION MONOCHROME) -->
-    <section id="highlights" class="max-w-7xl mx-auto px-6 py-[80px] border-t border-black/10">
+    <section id="highlights" class="relative z-10 max-w-7xl mx-auto px-6 py-[80px] border-t border-black/10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
                 <span class="font-label uppercase text-[#4B5563] block mb-2">
@@ -565,7 +566,7 @@ $modules = [
     </section>
 
     <!-- SECTION 02: WRAPPED TOP TRACKS (ALL 11 MODULES EXPLORER) -->
-    <section id="top-tracks" class="max-w-7xl mx-auto px-6 py-[80px] border-t border-black/10">
+    <section id="top-tracks" class="relative z-10 max-w-7xl mx-auto px-6 py-[80px] border-t border-black/10">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
                 <span class="font-label uppercase text-[#4B5563] block mb-2">
@@ -656,7 +657,7 @@ $modules = [
     </section>
 
     <!-- SECTION 03: COLLECTIBLE WRAPPED POSTER CARD -->
-    <section id="poster" class="max-w-7xl mx-auto px-6 py-[80px] border-t border-black/10">
+    <section id="poster" class="relative z-10 max-w-7xl mx-auto px-6 py-[80px] border-t border-black/10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-6 space-y-6">
                 <span class="font-label uppercase text-[#4B5563] block">
@@ -750,7 +751,7 @@ $modules = [
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-black/10 py-10">
+    <footer class="relative z-10 border-t border-black/10 py-10 bg-[#E5E5E5]/70 backdrop-blur-xs">
         <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-label text-[#4B5563]">
             <span>JCM WRAPPED 2026 — APEP</span>
             <span>SYSTEM AGGREGATION EDITION • PHP 8 &amp; SUPABASE</span>
@@ -798,6 +799,119 @@ $modules = [
     </div>
 
     <script>
+        // 0. Dynamic Monochrome Ordered-Dither & Crosshair Matrix Background
+        (function initDitherBackground() {
+            const canvas = document.getElementById('dither-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            const spacing = 26;
+            const pointer = { x: -9999, y: -9999, targetX: -9999, targetY: -9999 };
+            let time = 0;
+            let animId = null;
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener('resize', resize, { passive: true });
+            window.addEventListener('mousemove', (e) => {
+                pointer.targetX = e.clientX;
+                pointer.targetY = e.clientY;
+            }, { passive: true });
+            window.addEventListener('mouseleave', () => {
+                pointer.targetX = -9999;
+                pointer.targetY = -9999;
+            }, { passive: true });
+
+            function renderFrame() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Smooth pointer interpolation
+                pointer.x += (pointer.targetX - pointer.x) * 0.08;
+                pointer.y += (pointer.targetY - pointer.y) * 0.08;
+
+                const scrollOffset = window.scrollY * 0.18;
+                const cols = Math.ceil(width / spacing) + 1;
+                const rows = Math.ceil(height / spacing) + 2;
+                const startRow = Math.floor(scrollOffset / spacing);
+                const offsetY = -(scrollOffset % spacing);
+
+                for (let r = 0; r < rows; r++) {
+                    const worldRow = r + startRow;
+                    const y = r * spacing + offsetY;
+
+                    for (let c = 0; c < cols; c++) {
+                        const x = c * spacing;
+
+                        // Ordered Bayer-like parity modulation + smooth trigonometric wave
+                        const bayer = ((c & 1) ^ (worldRow & 1)) * 0.18;
+                        const waveA = Math.sin(c * 0.19 + time) * Math.cos(worldRow * 0.17 - time * 0.75);
+                        const waveB = Math.sin((c + worldRow) * 0.11 - time * 0.55);
+                        let energy = (waveA * 0.55 + waveB * 0.45 + 1) * 0.5; // 0..1
+
+                        // Subtle cursor lens distortion
+                        const dx = x - pointer.x;
+                        const dy = y - pointer.y;
+                        const distSq = dx * dx + dy * dy;
+                        const radius = 190;
+                        let hoverBoost = 0;
+                        if (distSq < radius * radius) {
+                            const falloff = 1 - Math.sqrt(distSq) / radius;
+                            hoverBoost = falloff * falloff;
+                        }
+
+                        const intensity = Math.min(1, energy * 0.75 + bayer + hoverBoost * 0.65);
+
+                        // Architectural crosshair at major intersections when energized
+                        if ((c % 6 === 0 && worldRow % 6 === 0) && (energy > 0.62 || hoverBoost > 0.2)) {
+                            const arm = 3.5 + hoverBoost * 2.5;
+                            ctx.strokeStyle = `rgba(5, 5, 5, ${(0.12 + hoverBoost * 0.18).toFixed(3)})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(x - arm, y);
+                            ctx.lineTo(x + arm, y);
+                            ctx.moveTo(x, y - arm);
+                            ctx.lineTo(x, y + arm);
+                            ctx.stroke();
+                        } else {
+                            // Crisp dither pixel square
+                            const size = 1.2 + intensity * 2.2;
+                            const alpha = 0.045 + intensity * 0.11;
+                            ctx.fillStyle = `rgba(5, 5, 5, ${alpha.toFixed(3)})`;
+                            ctx.fillRect(x - size * 0.5, y - size * 0.5, size, size);
+                        }
+                    }
+                }
+
+                if (!prefersReducedMotion) {
+                    time += 0.014;
+                    animId = requestAnimationFrame(renderFrame);
+                }
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && animId) {
+                    cancelAnimationFrame(animId);
+                    animId = null;
+                } else if (!document.hidden && !prefersReducedMotion && !animId) {
+                    animId = requestAnimationFrame(renderFrame);
+                }
+            });
+
+            resize();
+            renderFrame();
+        })();
+
         const wrappedSlides = [
             {
                 mesh: 'story-mono-1',

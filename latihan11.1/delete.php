@@ -25,7 +25,7 @@ try {
     $statusTitle   = "Gagal menghapus file.";
     $statusMessage = "Error: " . $e->getMessage();
 }
-?>
+?>cmdkey /delete:git:https://github.com
 
 <!DOCTYPE html>
 <html lang="id">

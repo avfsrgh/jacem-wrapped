@@ -1,126 +1,169 @@
 <?php
+$eras = [
+    [
+        'id' => 'era-1',
+        'code' => 'ERA 01',
+        'range' => 'Latihan 1.1 — 4.4',
+        'title' => 'Fondasi Web & Logika Server',
+        'subtitle' => 'Membangun struktur dasar pemrograman PHP, pengolahan form, dan alur data dinamis.',
+        'highlight' => false,
+        'stats' => '4 Modul Tuntas',
+        'points' => [
+            'Inisialisasi server lokal & struktur PHP dasar (1.1)',
+            'Penyusunan halaman multi-dokumen HTML5 (2.2)',
+            'Pengolahan logika & kontrol alur program (3.3)',
+            'Integrasi komponen antarmuka web dinamis (4.4)'
+        ],
+        'cta_label' => 'Filter Era 01',
+        'filter_key' => 'babak-1'
+    ],
+    [
+        'id' => 'era-2',
+        'code' => 'ERA 02',
+        'range' => 'Latihan 5.1 — 8.1',
+        'title' => 'AI Vision & Multimedia Lab',
+        'subtitle' => 'Eksplorasi kecerdasan buatan di browser, pemutar audio klasik, dan kanvas interaktif.',
+        'highlight' => false,
+        'stats' => '4 Modul Tuntas',
+        'points' => [
+            'Deteksi objek real-time via TensorFlow.js MobileNet (5.1)',
+            'Simulasi papan catur interaktif berbasis web (6.1)',
+            'Pemutar audio Webamp dengan playlist LANY (7.1)',
+            'Penyajian tata letak multimedia modern (8.1)'
+        ],
+        'cta_label' => 'Filter Era 02',
+        'filter_key' => 'babak-2'
+    ],
+    [
+        'id' => 'era-3',
+        'code' => 'ERA 03 • CROWN',
+        'range' => 'Latihan 9.1 — 11.1',
+        'title' => 'Arcade Games & Cloud CRUD',
+        'subtitle' => 'Puncak perjalanan semester: gim klasik berbasis logika hingga pustaka aset berbasis cloud.',
+        'highlight' => true,
+        'stats' => '3 Modul + Cloud DB',
+        'points' => [
+            'Teka-Teki Silang (TTS) interaktif dengan validasi (9.1)',
+            'Gim arcade Tetris klasik dengan sistem skor (10.1)',
+            'Pustaka Multimedia CRUD PHP + PostgreSQL (11.1)',
+            'Integrasi penyimpanan berkas Supabase Storage'
+        ],
+        'cta_label' => 'Buka Final App (11.1)',
+        'direct_url' => 'latihan11.1/list.php'
+    ]
+];
+
 $modules = [
     [
         'num' => '01',
         'chapter' => 'babak-1',
-        'chapter_label' => 'Babak 01 • Fondasi Web',
-        'title' => 'Latihan 1.1 — Fondasi PHP & Koneksi',
-        'subtitle' => 'Arsitektur dasar server-side PHP, struktur direktori, dan handler unggahan awal.',
+        'era' => 'Era 01 • Fondasi',
+        'title' => 'Latihan 1.1 — Dasar PHP & Koneksi',
+        'desc' => 'Pengenalan struktur skrip PHP sisi server, konfigurasi koneksi, dan penanganan unggahan awal.',
         'url' => 'latihan1.1/index.php',
-        'stack' => 'PHP 8 • Server',
-        'accent' => '#C8F938',
+        'tag' => 'PHP 8',
         'featured' => false
     ],
     [
         'num' => '02',
         'chapter' => 'babak-1',
-        'chapter_label' => 'Babak 01 • Fondasi Web',
-        'title' => 'Latihan 2.2 — Struktur Dinamis & HTML5',
-        'subtitle' => 'Penyusunan layout web multi-halaman lengkap dengan dokumen pendamping lattwo.html.',
+        'era' => 'Era 01 • Fondasi',
+        'title' => 'Latihan 2.2 — Struktur Halaman & HTML5',
+        'desc' => 'Pengembangan halaman web terstruktur yang dilengkapi dokumen pendamping lattwo.html.',
         'url' => 'latihan2.2/index.php',
         'extra_url' => 'latihan2.2/lattwo.html',
         'extra_label' => 'lattwo.html',
-        'stack' => 'PHP • HTML5',
-        'accent' => '#C8F938',
+        'tag' => 'PHP / HTML5',
         'featured' => false
     ],
     [
         'num' => '03',
         'chapter' => 'babak-1',
-        'chapter_label' => 'Babak 01 • Fondasi Web',
-        'title' => 'Latihan 3.3 — Logika & Pemrosesan Data',
-        'subtitle' => 'Implementasi alur logika backend dan penyajian data dinamis di antarmuka browser.',
+        'era' => 'Era 01 • Fondasi',
+        'title' => 'Latihan 3.3 — Logika Pemrosesan Data',
+        'desc' => 'Implementasi percabangan, perulangan, dan penyajian output terformat pada browser.',
         'url' => 'latihan3.3/index.php',
-        'stack' => 'PHP • Logic',
-        'accent' => '#C8F938',
+        'tag' => 'PHP Logic',
         'featured' => false
     ],
     [
         'num' => '04',
         'chapter' => 'babak-1',
-        'chapter_label' => 'Babak 01 • Fondasi Web',
+        'era' => 'Era 01 • Fondasi',
         'title' => 'Latihan 4.4 — Integrasi Komponen Web',
-        'subtitle' => 'Penggabungan struktur antarmuka dan pemrosesan skrip sebagai penutup fase fondasi.',
+        'desc' => 'Penyatuan logika backend dan tampilan antarmuka sebagai penutup tahap fondasi praktikum.',
         'url' => 'latihan4.4/index.php',
-        'stack' => 'PHP • UI',
-        'accent' => '#C8F938',
+        'tag' => 'Web UI',
         'featured' => false
     ],
     [
         'num' => '05',
         'chapter' => 'babak-2',
-        'chapter_label' => 'Babak 02 • Multimedia & AI',
+        'era' => 'Era 02 • AI & Media',
         'title' => 'Latihan 5.1 — Vision AI Object Hunt',
-        'subtitle' => 'Gim deteksi objek real-time berbasis TensorFlow.js & MobileNet untuk menyelesaikan target acak.',
+        'desc' => 'Gim tebak objek real-time menggunakan TensorFlow.js dan model MobileNet untuk mencocokkan target.',
         'url' => 'latihan5.1/index.php',
-        'stack' => 'TensorFlow.js • AI',
-        'accent' => '#A855F7',
+        'tag' => 'TensorFlow.js',
         'featured' => true
     ],
     [
         'num' => '06',
         'chapter' => 'babak-2',
-        'chapter_label' => 'Babak 02 • Multimedia & AI',
-        'title' => 'Latihan 6.1 — Papan Catur Interaktif',
-        'subtitle' => 'Simulasi permainan strategi catur berbasis DOM dan logika pergerakan bidak di browser.',
+        'era' => 'Era 02 • AI & Media',
+        'title' => 'Latihan 6.1 — Permainan Catur Interaktif',
+        'desc' => 'Papan permainan catur digital lengkap dengan tata letak bidak dan interaksi langsung di browser.',
         'url' => 'latihan6.1/catur.html',
-        'stack' => 'HTML5 • Game Logic',
-        'accent' => '#A855F7',
+        'tag' => 'HTML5 Game',
         'featured' => false
     ],
     [
         'num' => '07',
         'chapter' => 'babak-2',
-        'chapter_label' => 'Babak 02 • Multimedia & AI',
+        'era' => 'Era 02 • AI & Media',
         'title' => 'Latihan 7.1 — Webamp Audio Player',
-        'subtitle' => 'Pemutar musik klasik bergaya Winamp dengan playlist LANY (XXL & you).',
+        'desc' => 'Pemutar musik bergaya Winamp klasik dengan daftar putar lagu LANY (XXL & you).',
         'url' => 'latihan7.1/webamp.html',
-        'stack' => 'Web Audio • MP3',
-        'accent' => '#A855F7',
+        'tag' => 'Web Audio',
         'featured' => true
     ],
     [
         'num' => '08',
         'chapter' => 'babak-2',
-        'chapter_label' => 'Babak 02 • Multimedia & AI',
+        'era' => 'Era 02 • AI & Media',
         'title' => 'Latihan 8.1 — Kanvas Multimedia Web',
-        'subtitle' => 'Eksperimen penyajian aset visual dan tata letak interaktif berbasis web modern.',
+        'desc' => 'Eksperimen komposisi elemen visual dan penyajian konten multimedia interaktif.',
         'url' => 'latihan8.1/index.html',
-        'stack' => 'HTML5 • Media',
-        'accent' => '#A855F7',
+        'tag' => 'Multimedia',
         'featured' => false
     ],
     [
         'num' => '09',
         'chapter' => 'babak-3',
-        'chapter_label' => 'Babak 03 • Arcade & Cloud',
+        'era' => 'Era 03 • Capstone',
         'title' => 'Latihan 9.1 — Teka-Teki Silang (TTS)',
-        'subtitle' => 'Permainan puzzle kata interaktif lengkap dengan grid soal dan validasi jawaban otomatis.',
+        'desc' => 'Permainan puzzle kata interaktif berbasis JavaScript dengan grid pertanyaan dan pengecekan jawaban.',
         'url' => 'latihan9.1/tts_game.html',
-        'stack' => 'JavaScript • Puzzle',
-        'accent' => '#FF4D6D',
+        'tag' => 'JS Puzzle',
         'featured' => false
     ],
     [
         'num' => '10',
         'chapter' => 'babak-3',
-        'chapter_label' => 'Babak 03 • Arcade & Cloud',
-        'title' => 'Latihan 10.1 — Tetris Klasik Arcade',
-        'subtitle' => 'Gim susun balok retro dengan kontrol keyboard, akselerasi level, dan sistem skor.',
+        'era' => 'Era 03 • Capstone',
+        'title' => 'Latihan 10.1 — Tetris Klasik',
+        'desc' => 'Gim susun balok Tetris retro dengan kontrol keyboard, sistem skor, dan animasi grid.',
         'url' => 'latihan10.1/tetris_klasik.html',
-        'stack' => 'Canvas • Arcade',
-        'accent' => '#FF4D6D',
+        'tag' => 'Canvas Arcade',
         'featured' => false
     ],
     [
         'num' => '11',
         'chapter' => 'babak-3',
-        'chapter_label' => 'Babak 03 • Arcade & Cloud',
-        'title' => 'Latihan 11.1 — Pustaka Multimedia Cloud',
-        'subtitle' => 'Final Milestone: Aplikasi CRUD penuh untuk unggah, pratinjau, edit, dan hapus aset di Supabase.',
+        'era' => 'Era 03 • Capstone',
+        'title' => 'Latihan 11.1 — Lexicon Pustaka Multimedia',
+        'desc' => 'Proyek puncak: sistem CRUD lengkap untuk mengunggah, mempratinjau, mengedit, dan menghapus aset cloud.',
         'url' => 'latihan11.1/list.php',
-        'stack' => 'PHP 8 • PostgreSQL • Cloud',
-        'accent' => '#FF4D6D',
+        'tag' => 'PHP + PostgreSQL',
         'featured' => true
     ]
 ];
@@ -130,262 +173,238 @@ $modules = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JCM Wrapped 2026 — Apep | Praktikum Recap</title>
+    <title>JCM Wrapped 2026 — Apep | Lexicon Edition</title>
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
-            --bg-dark: #09090B;
-            --surface-dark: #141418;
-            --lime: #C8F938;
-            --violet: #7C3AED;
-            --coral: #FF4D6D;
-            --ivory: #FAF9F5;
+            --primary: #F97316;
+            --secondary: #000000;
+            --accent: #EA580C;
+            --background: #000000;
+            --surface: #191C21;
+            --surface-soft: #13161A;
+            --text-primary: #F4F4F5;
+            --text-secondary: #A1A1AA;
+            --border: #27272A;
         }
+
         body {
-            background-color: var(--bg-dark);
-            color: #FFFFFF;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
-        .font-syne { font-family: 'Syne', sans-serif; }
-        .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-mono-retro { font-family: 'Space Mono', monospace; }
 
-        /* Kinetic Marquee */
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 24s linear infinite;
-        }
-        .animate-marquee:hover {
-            animation-play-state: paused;
+        .font-display {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.025em;
         }
 
-        /* Story Card Visual Grain & Glow */
-        .story-mesh-1 {
-            background: radial-gradient(circle at 15% 20%, #C8F938 0%, #3F6212 45%, #09090B 95%);
-        }
-        .story-mesh-2 {
-            background: radial-gradient(circle at 80% 15%, #A855F7 0%, #4C1D95 50%, #09090B 95%);
-        }
-        .story-mesh-3 {
-            background: radial-gradient(circle at 20% 80%, #FF4D6D 0%, #881337 50%, #09090B 95%);
-        }
-        .story-mesh-4 {
-            background: linear-gradient(135deg, #C8F938 0%, #A855F7 52%, #FF4D6D 100%);
-        }
-        .story-mesh-5 {
-            background: radial-gradient(circle at 50% 25%, #38BDF8 0%, #1E3A8A 50%, #09090B 95%);
-        }
-        .story-mesh-6 {
-            background: linear-gradient(160deg, #18181B 0%, #09090B 100%);
+        .font-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
         }
 
-        /* Audio Equalizer Bars */
-        @keyframes eqBounce {
-            0%, 100% { height: 8px; }
-            50% { height: 28px; }
-        }
-        .eq-bar {
-            width: 4px;
-            border-radius: 999px;
-            animation: eqBounce 0.9s ease-in-out infinite;
-        }
-        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-        .eq-bar:nth-child(4) { animation-delay: 0.15s; }
-        .eq-bar:nth-child(5) { animation-delay: 0.35s; }
-
-        /* Neo-Brutalist Wrapped Shadow */
-        .wrapped-card-shadow {
-            box-shadow: 8px 8px 0px rgba(255, 255, 255, 0.12);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-        }
-        .wrapped-card-shadow:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 11px 11px 0px #C8F938;
+        .font-mono-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
         }
 
-        .track-pill.active {
-            background-color: #C8F938;
-            color: #09090B;
-            border-color: #C8F938;
+        /* Signature Lexicon 24px Ruler Strip */
+        .lexicon-ruler {
+            height: 12px;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #27272A 0px,
+                #27272A 1px,
+                transparent 1px,
+                transparent 24px
+            );
+            background-size: 24px 100%;
+            border-top: 1px solid #27272A;
+            border-bottom: 1px solid #27272A;
+        }
+
+        /* Calm, Eye-Friendly Surface Cards */
+        .lexicon-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .lexicon-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(249, 115, 22, 0.55);
+            background-color: #1D2127;
+        }
+
+        /* Subtle Ambient Story Backgrounds (Low Glare) */
+        .story-bg-1 {
+            background: radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.16), transparent 55%), #191C21;
+        }
+        .story-bg-2 {
+            background: radial-gradient(circle at 15% 20%, rgba(234, 88, 12, 0.18), transparent 60%), #16191E;
+        }
+        .story-bg-3 {
+            background: radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.15), transparent 55%), #191C21;
+        }
+        .story-bg-4 {
+            background: radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.06), transparent 60%), #15181D;
+        }
+        .story-bg-5 {
+            background: linear-gradient(160deg, rgba(249, 115, 22, 0.14) 0%, #191C21 65%);
+        }
+        .story-bg-6 {
+            background: radial-gradient(circle at 20% 85%, rgba(249, 115, 22, 0.16), transparent 55%), #191C21;
+        }
+
+        .filter-pill.active {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
     </style>
 </head>
-<body class="selection:bg-[#C8F938] selection:text-[#09090B]">
+<body class="min-h-screen selection:bg-[#F97316] selection:text-white">
 
-    <!-- Top Kinetic Marquee Strip -->
-    <div class="bg-[#C8F938] text-[#09090B] py-2 overflow-hidden border-b-2 border-[#09090B]">
-        <div class="animate-marquee font-mono-retro text-xs font-bold tracking-wider uppercase">
-            <span class="mx-4">★ JARINGAN CERDAS MULTIMEDIA 2026 WRAPPED</span>
-            <span class="mx-4">•</span>
-            <span class="mx-4">CREATOR: APEP</span>
-            <span class="mx-4">•</span>
-            <span class="mx-4">11 MODUL PRAKTIKUM</span>
-            <span class="mx-4">•</span>
-            <span class="mx-4">VISION AI + WEBAMP + GAMES + CLOUD CRUD</span>
-            <span class="mx-4">•</span>
-            <span class="mx-4">★ JARINGAN CERDAS MULTIMEDIA 2026 WRAPPED</span>
-            <span class="mx-4">•</span>
-            <span class="mx-4">CREATOR: APEP</span>
-            <span class="mx-4">•</span>
-            <span class="mx-4">11 MODUL PRAKTIKUM</span>
-            <span class="mx-4">•</span>
-            <span class="mx-4">VISION AI + WEBAMP + GAMES + CLOUD CRUD</span>
-            <span class="mx-4">•</span>
-        </div>
-    </div>
-
-    <!-- Landing Page Navbar -->
-    <header class="sticky top-0 z-40 bg-[#09090B]/85 backdrop-blur-lg border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6 h-18 py-4 flex items-center justify-between gap-4">
-            <a href="#hero" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#C8F938] via-[#A855F7] to-[#FF4D6D] p-[2px]">
-                    <div class="w-full h-full bg-[#09090B] rounded-[14px] flex items-center justify-center font-syne font-extrabold text-sm text-white">
-                        26
-                    </div>
-                </div>
-                <div>
-                    <span class="font-syne font-extrabold text-lg tracking-tight text-white block leading-none">
-                        JCM<span class="text-[#C8F938]">WRAPPED</span>
-                    </span>
-                    <span class="font-mono-retro text-[10px] text-zinc-400 tracking-widest uppercase">APEP EDITION</span>
-                </div>
+    <!-- Minimalist Sticky Navigation -->
+    <header class="sticky top-0 z-40 bg-[#000000]/90 backdrop-blur-md border-b border-[#27272A]">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-[8px] bg-[#F97316] text-white font-mono-label flex items-center justify-center">
+                    L×W
+                </span>
+                <span class="font-display font-medium text-base text-white">Lexicon</span>
+                <span class="font-mono-label text-[#A1A1AA] hidden sm:inline">/ WRAPPED 2026</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-zinc-400">
-                <a href="#highlights" class="hover:text-[#C8F938] transition">Highlights</a>
-                <a href="#top-tracks" class="hover:text-[#C8F938] transition">11 Top Modules</a>
-                <a href="#poster" class="hover:text-[#C8F938] transition">Share Card</a>
+            <nav class="hidden md:flex items-center gap-7 font-mono-label text-[#A1A1AA]">
+                <a href="#era-comparison" class="hover:text-white transition">01. PERJALANAN</a>
+                <a href="#modul-list" class="hover:text-white transition">02. 11 MODUL</a>
+                <a href="#wrapped-card" class="hover:text-white transition">03. REKAP KARTU</a>
             </nav>
 
-            <div class="flex items-center gap-3">
-                <button type="button" onclick="openStoryModal(0)"
-                        class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold tracking-wide transition inline-flex items-center gap-2 cursor-pointer">
-                    <span class="w-2 h-2 rounded-full bg-[#C8F938] animate-ping"></span>
-                    <span>Play Stories</span>
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="openStoryTheater(0)"
+                        class="px-3.5 py-2 rounded-[8px] bg-[#191C21] hover:bg-[#22262D] border border-[#27272A] text-white font-mono-label transition cursor-pointer">
+                    ▶ Story Recap
                 </button>
                 <a href="latihan11.1/list.php"
-                   class="px-5 py-2.5 rounded-full bg-[#C8F938] hover:bg-[#d8ff66] text-[#09090B] text-xs font-extrabold tracking-wide transition">
-                    Final App ↗
+                   class="px-4 py-2 rounded-[8px] bg-[#F97316] hover:bg-[#EA580C] text-white font-mono-label transition">
+                    Final App →
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- HERO LANDING SECTION + EMBEDDED INTERACTIVE STORY STAGE -->
-    <section id="hero" class="relative max-w-7xl mx-auto px-6 pt-12 pb-20 lg:pt-20 lg:pb-28">
-        <!-- Ambient Background Blobs -->
-        <div class="pointer-events-none absolute -top-10 left-10 w-72 h-72 rounded-full bg-[#7C3AED]/20 blur-[120px]"></div>
-        <div class="pointer-events-none absolute bottom-0 right-10 w-80 h-80 rounded-full bg-[#C8F938]/15 blur-[130px]"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            <!-- Left Column: Landing Copy -->
-            <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/15">
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#C8F938]">Semester 7 Recap</span>
-                    <span class="text-zinc-600">•</span>
-                    <span class="font-mono-retro text-xs text-zinc-300">Jaringan Cerdas Multimedia</span>
+    <!-- HERO LANDING SECTION: Editorial Intro + Embedded Wrapped Story Player -->
+    <section id="top" class="max-w-6xl mx-auto px-6 py-[72px] lg:py-[80px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Column: Calm Editorial Landing Copy -->
+            <div class="lg:col-span-7 space-y-6 animate-fade-up">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#191C21] border border-[#27272A]">
+                    <span class="w-2 h-2 rounded-full bg-[#F97316]"></span>
+                    <span class="font-mono-label text-[#A1A1AA]">SEMESTER 7 • JARINGAN CERDAS MULTIMEDIA</span>
                 </div>
 
-                <h1 class="font-syne font-extrabold text-5xl sm:text-6xl lg:text-[72px] leading-[0.96] tracking-tight text-white">
-                    Satu Semester <br>
-                    Penuh Kode, <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#C8F938] via-[#A855F7] to-[#FF4D6D]">
-                        Di-Wrapped.
-                    </span>
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-medium leading-[1.04] text-white">
+                    Praktikum <span class="text-[#F97316]">Wrapped</span><br>
+                    Edisi Apep.
                 </h1>
 
-                <p class="text-lg sm:text-xl text-zinc-300 max-w-xl leading-relaxed font-normal">
-                    Dari baris PHP pertama, deteksi objek <strong class="text-white">Vision AI</strong>, alunan lagu <strong class="text-white">LANY</strong> di Webamp, hingga sistem manajemen aset multimedia cloud milik <span class="underline decoration-[#C8F938] decoration-2 underline-offset-4 text-white font-semibold">Apep</span>.
+                <p class="font-editorial text-lg sm:text-xl text-[#D4D4D8] max-w-xl leading-[1.65]">
+                    Rangkuman satu semester eksplorasi pemrograman web—mulai dari skrip PHP pertama, deteksi objek <em class="text-white">Vision AI</em>, pemutar musik <em class="text-white">Webamp</em>, hingga pustaka multimedia berbasis cloud.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <button type="button" onclick="openStoryModal(0)"
-                            class="px-7 py-4 rounded-full bg-[#C8F938] hover:bg-[#d8ff66] text-[#09090B] font-extrabold text-sm tracking-wide transition inline-flex items-center gap-3 shadow-[0_0_30px_rgba(200,249,56,0.3)] cursor-pointer">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        <span>Putar Wrapped Stories</span>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <button type="button" onclick="openStoryTheater(0)"
+                            class="px-6 py-3.5 rounded-[8px] bg-[#F97316] hover:bg-[#EA580C] text-white font-mono-label transition cursor-pointer">
+                        PUTAR WRAPPED STORY (6 SLIDE)
                     </button>
-
-                    <a href="#top-tracks"
-                       class="px-7 py-4 rounded-full bg-[#141418] hover:bg-white/10 border border-white/15 text-white font-bold text-sm transition">
-                        Jelajahi 11 Modul ↓
+                    <a href="#modul-list"
+                       class="px-6 py-3.5 rounded-[8px] bg-[#191C21] hover:border-[#F97316] border border-[#27272A] text-white font-mono-label transition">
+                        JELAJAHI 11 MODUL ↓
                     </a>
                 </div>
 
-                <!-- Quick Social Proof / Mini Metrics -->
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                <!-- Calm Metrics Row -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#27272A] max-w-md">
                     <div>
-                        <span class="font-syne font-extrabold text-3xl text-[#C8F938] block">11</span>
-                        <span class="font-mono-retro text-xs text-zinc-400">Modul Tuntas</span>
+                        <span class="font-display text-2xl sm:text-3xl font-medium text-white block">11</span>
+                        <span class="font-mono-label text-[#A1A1AA] mt-1 block">MODUL SELESAI</span>
                     </div>
                     <div>
-                        <span class="font-syne font-extrabold text-3xl text-[#A855F7] block">05</span>
-                        <span class="font-mono-retro text-xs text-zinc-400">AI & Web Games</span>
+                        <span class="font-display text-2xl sm:text-3xl font-medium text-[#F97316] block">05</span>
+                        <span class="font-mono-label text-[#A1A1AA] mt-1 block">AI & GIM WEB</span>
                     </div>
                     <div>
-                        <span class="font-syne font-extrabold text-3xl text-[#FF4D6D] block">100%</span>
-                        <span class="font-mono-retro text-xs text-zinc-400">Live di Cloud</span>
+                        <span class="font-display text-2xl sm:text-3xl font-medium text-white block">2026</span>
+                        <span class="font-mono-label text-[#A1A1AA] mt-1 block">CLOUD READY</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column: Interactive Spotify-Style Wrapped Story Phone Card -->
-            <div class="lg:col-span-5 flex justify-center">
-                <div class="relative w-full max-w-[370px] rounded-[32px] p-3 bg-[#141418] border-2 border-white/15 shadow-2xl">
-                    <!-- Story Card Screen -->
-                    <div id="inline-story-card" class="relative h-[530px] rounded-[24px] overflow-hidden p-6 flex flex-col justify-between story-mesh-1 transition-all duration-500">
-                        <!-- Top Story Segmented Progress Bars -->
+            <!-- Right Column: Interactive Lexicon Story Card (Comfortable Dark Matte) -->
+            <div class="lg:col-span-5 flex justify-center animate-fade-up" style="animation-delay: 100ms;">
+                <div class="relative w-full max-w-[390px] bg-[#000000] border border-[#27272A] rounded-[8px] p-3">
+                    <!-- Subtle Lexicon '+' Corner Marks -->
+                    <span class="absolute -top-2.5 -left-2 text-[#F97316] font-mono-label select-none">+</span>
+                    <span class="absolute -top-2.5 -right-2 text-[#F97316] font-mono-label select-none">+</span>
+                    <span class="absolute -bottom-2.5 -left-2 text-[#F97316] font-mono-label select-none">+</span>
+                    <span class="absolute -bottom-2.5 -right-2 text-[#F97316] font-mono-label select-none">+</span>
+
+                    <div id="inline-story-frame"
+                         class="h-[470px] rounded-[8px] border border-[#27272A] p-6 flex flex-col justify-between story-bg-1 transition-all duration-300">
+                        <!-- Top Segmented Progress Bars -->
                         <div>
-                            <div class="grid grid-cols-6 gap-1.5 mb-4" id="inline-progress-bars">
-                                <div class="h-1 rounded-full bg-white/30 overflow-hidden"><div class="h-full bg-white w-full"></div></div>
-                                <div class="h-1 rounded-full bg-white/30 overflow-hidden"><div class="h-full bg-white w-0"></div></div>
-                                <div class="h-1 rounded-full bg-white/30 overflow-hidden"><div class="h-full bg-white w-0"></div></div>
-                                <div class="h-1 rounded-full bg-white/30 overflow-hidden"><div class="h-full bg-white w-0"></div></div>
-                                <div class="h-1 rounded-full bg-white/30 overflow-hidden"><div class="h-full bg-white w-0"></div></div>
-                                <div class="h-1 rounded-full bg-white/30 overflow-hidden"><div class="h-full bg-white w-0"></div></div>
+                            <div class="grid grid-cols-6 gap-1.5 mb-4" id="inline-bars">
+                                <div class="h-1 rounded-full bg-[#27272A] overflow-hidden"><div class="h-full bg-[#F97316] w-full"></div></div>
+                                <div class="h-1 rounded-full bg-[#27272A] overflow-hidden"><div class="h-full bg-[#F97316] w-0"></div></div>
+                                <div class="h-1 rounded-full bg-[#27272A] overflow-hidden"><div class="h-full bg-[#F97316] w-0"></div></div>
+                                <div class="h-1 rounded-full bg-[#27272A] overflow-hidden"><div class="h-full bg-[#F97316] w-0"></div></div>
+                                <div class="h-1 rounded-full bg-[#27272A] overflow-hidden"><div class="h-full bg-[#F97316] w-0"></div></div>
+                                <div class="h-1 rounded-full bg-[#27272A] overflow-hidden"><div class="h-full bg-[#F97316] w-0"></div></div>
                             </div>
 
                             <div class="flex items-center justify-between">
-                                <span class="font-mono-retro text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white">
-                                    JCM WRAPPED • 2026
-                                </span>
-                                <button type="button" onclick="openStoryModal(currentInlineSlide)"
-                                        class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center text-xs cursor-pointer" title="Layar Penuh">
-                                    ⤢
+                                <span class="font-mono-label text-[#A1A1AA]">APEP // RECAP DECK</span>
+                                <button type="button" onclick="openStoryTheater(inlineIdx)"
+                                        class="px-2.5 py-1 rounded-[8px] bg-[#000000]/70 border border-[#27272A] hover:border-[#F97316] text-[#A1A1AA] hover:text-white font-mono-label transition cursor-pointer">
+                                    Perbesar ⤢
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Dynamic Inline Story Content -->
-                        <div id="inline-story-body" class="my-auto py-4">
-                            <span class="font-mono-retro text-xs uppercase tracking-widest text-[#C8F938] block mb-2">SLIDE 01 / 06</span>
-                            <h2 class="font-syne font-extrabold text-4xl leading-tight text-white mb-4">
-                                11 Modul.<br>1 Semester.<br>Zero Skip.
-                            </h2>
-                            <p class="text-sm text-zinc-200 leading-relaxed">
-                                Perjalanan praktikum Jaringan Cerdas Multimedia Apep dari dasar PHP hingga aplikasi cloud penuh.
-                            </p>
-                        </div>
+                        <!-- Dynamic Story Slide Content -->
+                        <div id="inline-story-content" class="my-auto py-4"></div>
 
-                        <!-- Bottom Navigation Tap Controls -->
-                        <div class="flex items-center justify-between pt-4 border-t border-white/15">
-                            <button type="button" onclick="prevInlineSlide()"
-                                    class="px-4 py-2 rounded-full bg-black/45 hover:bg-black/75 text-white font-mono-retro text-xs font-bold cursor-pointer">
+                        <!-- Story Controls -->
+                        <div class="pt-4 border-t border-[#27272A] flex items-center justify-between">
+                            <button type="button" onclick="stepInline(-1)"
+                                    class="px-3.5 py-2 rounded-[8px] bg-[#000000] border border-[#27272A] hover:border-[#F97316] text-white font-mono-label transition cursor-pointer">
                                 ← Prev
                             </button>
-                            <span id="inline-slide-indicator" class="font-mono-retro text-xs text-white/80">1 / 6</span>
-                            <button type="button" onclick="nextInlineSlide()"
-                                    class="px-4 py-2 rounded-full bg-white text-black hover:bg-[#C8F938] font-mono-retro text-xs font-bold cursor-pointer">
+                            <span id="inline-counter" class="font-mono-label text-[#A1A1AA]">01 / 06</span>
+                            <button type="button" onclick="stepInline(1)"
+                                    class="px-4 py-2 rounded-[8px] bg-[#F97316] hover:bg-[#EA580C] text-white font-mono-label transition cursor-pointer">
                                 Next →
                             </button>
                         </div>
@@ -395,357 +414,251 @@ $modules = [
         </div>
     </section>
 
-    <!-- SECTION 01: BENTO HIGHLIGHTS (SPOTIFY / YOUTUBE RECAP STYLE) -->
-    <section id="highlights" class="max-w-7xl mx-auto px-6 py-20 border-t border-white/10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+    <!-- Lexicon 24px Ruler Divider -->
+    <div class="lexicon-ruler w-full"></div>
+
+    <!-- SECTION 01: 3-ERA COMPARISON BLOCKS (Inspired by Lexicon Plan Comparison Architecture) -->
+    <section id="era-comparison" class="max-w-6xl mx-auto px-6 py-[80px]">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-                <span class="font-mono-retro text-xs font-bold uppercase tracking-widest text-[#C8F938] block mb-2">
-                    01 // YOUR SEMESTER IN BENTO
-                </span>
-                <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
-                    Momen Paling Ikonik.
+                <span class="font-mono-label text-[#F97316] block mb-2">01 // EVOLUSI SEMESTER</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-medium text-white">
+                    Tiga Babak Perjalanan Praktikum
                 </h2>
             </div>
-            <p class="text-zinc-400 text-sm sm:text-base max-w-md">
-                Sorotan angka, genre eksperimen, dan lagu pengiring selama mengerjakan seluruh rangkaian tugas praktikum.
+            <p class="font-editorial text-base text-[#A1A1AA] max-w-md">
+                Perbandingan perkembangan kemampuan teknis dari latihan dasar hingga aplikasi siap produksi.
             </p>
         </div>
 
-        <!-- Asymmetric Color-Blocked Bento Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <!-- Card 1: Acid Lime Big Stat (5 cols) -->
-            <div class="md:col-span-5 rounded-[28px] bg-[#C8F938] text-[#09090B] p-8 flex flex-col justify-between min-h-[280px]">
-                <div class="flex items-center justify-between">
-                    <span class="font-mono-retro text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#09090B] text-[#C8F938]">
-                        TOP ARCHETYPE
-                    </span>
-                    <span class="font-syne font-extrabold text-2xl">#01</span>
-                </div>
-                <div class="my-6">
-                    <h3 class="font-syne font-extrabold text-4xl sm:text-5xl leading-none tracking-tight mb-3">
-                        Creative AI &<br>Game Builder
-                    </h3>
-                    <p class="text-sm font-semibold text-[#09090B]/80">
-                        Kamu paling bersinar saat menggabungkan logika interaktif—mulai dari Vision AI TensorFlow, Catur, TTS, sampai Tetris klasik.
-                    </p>
-                </div>
-                <a href="latihan5.1/index.php" class="inline-flex items-center gap-2 font-mono-retro text-xs font-bold uppercase underline underline-offset-4">
-                    Coba Vision AI (Latihan 5.1) →
-                </a>
-            </div>
-
-            <!-- Card 2: Hyper Violet Soundtrack Card (7 cols) -->
-            <div class="md:col-span-7 rounded-[28px] bg-gradient-to-br from-[#7C3AED] to-[#3B0764] text-white p-8 flex flex-col justify-between min-h-[280px] border border-white/15">
-                <div class="flex items-center justify-between gap-4">
-                    <span class="font-mono-retro text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-black/30 text-[#C8F938]">
-                        ON REPEAT • LATIHAN 7.1
-                    </span>
-                    <!-- Animated Equalizer -->
-                    <div class="flex items-end gap-1 h-7">
-                        <span class="eq-bar bg-[#C8F938]"></span>
-                        <span class="eq-bar bg-white"></span>
-                        <span class="eq-bar bg-[#C8F938]"></span>
-                        <span class="eq-bar bg-white"></span>
-                        <span class="eq-bar bg-[#C8F938]"></span>
-                    </div>
-                </div>
-
-                <div class="my-6">
-                    <span class="font-mono-retro text-xs text-purple-200 block mb-1">SOUNDTRACK PRAKTIKUM</span>
-                    <h3 class="font-syne font-extrabold text-3xl sm:text-5xl tracking-tight mb-2">
-                        LANY — XXL & you
-                    </h3>
-                    <p class="text-sm sm:text-base text-purple-100/90 max-w-lg">
-                        Diputar langsung lewat pemutar musik klasik <strong class="text-white">Webamp</strong> buatanmu di modul Latihan 7.1.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/15">
-                    <span class="font-mono-retro text-xs text-purple-200">FORMAT: MP3 • WEBAMP SKIN</span>
-                    <a href="latihan7.1/webamp.html"
-                       class="px-5 py-2.5 rounded-full bg-white text-[#09090B] hover:bg-[#C8F938] font-extrabold text-xs transition">
-                        Putar di Webamp ▶
-                    </a>
-                </div>
-            </div>
-
-            <!-- Card 3: Coral Punch Cloud Milestone (7 cols) -->
-            <div class="md:col-span-7 rounded-[28px] bg-[#FF4D6D] text-[#09090B] p-8 flex flex-col justify-between min-h-[260px]">
-                <div class="flex items-center justify-between">
-                    <span class="font-mono-retro text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#09090B] text-white">
-                        FINAL BOSS • LATIHAN 11.1
-                    </span>
-                    <span class="font-mono-retro text-xs font-bold">CLOUD READY</span>
-                </div>
-
-                <div class="my-5">
-                    <h3 class="font-syne font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight mb-2">
-                        Pustaka Multimedia Cloud
-                    </h3>
-                    <p class="text-sm sm:text-base font-semibold text-[#09090B]/85 max-w-xl">
-                        Evolusi terbesar semester ini: dari file lokal XAMPP menjadi sistem CRUD lengkap yang terhubung ke PostgreSQL dan Supabase Storage.
-                    </p>
-                </div>
-
-                <div>
-                    <a href="latihan11.1/list.php"
-                       class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#09090B] text-white hover:bg-zinc-800 font-bold text-xs transition">
-                        Buka Pustaka Multimedia →
-                    </a>
-                </div>
-            </div>
-
-            <!-- Card 4: Dark Obsidian Tech Stack (5 cols) -->
-            <div class="md:col-span-5 rounded-[28px] bg-[#141418] border border-white/15 p-8 flex flex-col justify-between min-h-[260px]">
-                <div>
-                    <span class="font-mono-retro text-xs font-bold uppercase tracking-wider text-zinc-400 block mb-3">
-                        ARSENAL TEKNOLOGI
-                    </span>
-                    <h3 class="font-syne font-extrabold text-2xl sm:text-3xl text-white mb-4">
-                        6 Bahasa & Pustaka
-                    </h3>
-                </div>
-
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3.5 py-2 rounded-full bg-[#C8F938]/15 border border-[#C8F938]/40 text-[#C8F938] font-mono-retro text-xs font-bold">PHP 8.2</span>
-                    <span class="px-3.5 py-2 rounded-full bg-purple-500/15 border border-purple-500/40 text-purple-300 font-mono-retro text-xs font-bold">TensorFlow.js</span>
-                    <span class="px-3.5 py-2 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 font-mono-retro text-xs font-bold">PostgreSQL</span>
-                    <span class="px-3.5 py-2 rounded-full bg-white/10 text-white font-mono-retro text-xs font-bold">HTML5 Canvas</span>
-                    <span class="px-3.5 py-2 rounded-full bg-white/10 text-white font-mono-retro text-xs font-bold">Tailwind CSS</span>
-                    <span class="px-3.5 py-2 rounded-full bg-white/10 text-white font-mono-retro text-xs font-bold">Supabase</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 02: WRAPPED TOP TRACKS (ALL 11 MODULES EXPLORER) -->
-    <section id="top-tracks" class="max-w-7xl mx-auto px-6 py-20 border-t border-white/10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div>
-                <span class="font-mono-retro text-xs font-bold uppercase tracking-widest text-[#C8F938] block mb-2">
-                    02 // YOUR TOP 11 TRACKS
-                </span>
-                <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
-                    Playlist Seluruh Modul.
-                </h2>
-            </div>
-
-            <!-- Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" data-filter="all"
-                        class="track-pill active px-4 py-2 rounded-full border border-white/15 bg-[#141418] text-xs font-bold transition cursor-pointer">
-                    Semua (11)
-                </button>
-                <button type="button" data-filter="babak-1"
-                        class="track-pill px-4 py-2 rounded-full border border-white/15 bg-[#141418] text-zinc-300 hover:text-white text-xs font-bold transition cursor-pointer">
-                    01. Fondasi Web
-                </button>
-                <button type="button" data-filter="babak-2"
-                        class="track-pill px-4 py-2 rounded-full border border-white/15 bg-[#141418] text-zinc-300 hover:text-white text-xs font-bold transition cursor-pointer">
-                    02. Multimedia & AI
-                </button>
-                <button type="button" data-filter="babak-3"
-                        class="track-pill px-4 py-2 rounded-full border border-white/15 bg-[#141418] text-zinc-300 hover:text-white text-xs font-bold transition cursor-pointer">
-                    03. Arcade & Cloud
-                </button>
-            </div>
-        </div>
-
-        <!-- Tracklist Style Rows -->
-        <div class="space-y-3" id="tracklist-container">
-            <?php foreach ($modules as $mod): ?>
-                <div class="track-row group rounded-2xl bg-[#141418] hover:bg-[#1C1C22] border border-white/10 hover:border-[#C8F938]/60 p-4 sm:p-5 transition flex flex-col md:flex-row md:items-center justify-between gap-4"
-                     data-chapter="<?php echo $mod['chapter']; ?>">
-                    <div class="flex items-start sm:items-center gap-4 sm:gap-6">
-                        <!-- Track Number Badge -->
-                        <div class="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center font-syne font-extrabold text-lg text-[#09090B]"
-                             style="background-color: <?php echo $mod['accent']; ?>;">
-                            <?php echo $mod['num']; ?>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-[16px]">
+            <?php foreach ($eras as $era): ?>
+                <div class="lexicon-card flex flex-col justify-between <?php echo $era['highlight'] ? 'border-t-2 border-t-[#F97316]' : ''; ?>">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono-label px-3 py-1 rounded-full <?php echo $era['highlight'] ? 'bg-[#F97316]/15 text-[#F97316]' : 'bg-[#000000] border border-[#27272A] text-[#A1A1AA]'; ?>">
+                                <?php echo $era['code']; ?>
+                            </span>
+                            <span class="font-mono-label text-[#A1A1AA]">
+                                <?php echo $era['range']; ?>
+                            </span>
                         </div>
 
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="font-mono-retro text-[11px] text-zinc-400 uppercase">
-                                    <?php echo $mod['chapter_label']; ?>
-                                </span>
-                                <?php if ($mod['featured']): ?>
-                                    <span class="font-mono-retro text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C8F938]/15 text-[#C8F938]">
-                                        ★ HIGHLIGHT
-                                    </span>
-                                <?php endif; ?>
-                            </div>
+                        <h3 class="font-display text-2xl font-medium text-white mb-2">
+                            <?php echo $era['title']; ?>
+                        </h3>
 
-                            <h3 class="font-syne font-bold text-lg sm:text-xl text-white group-hover:text-[#C8F938] transition">
-                                <?php echo $mod['title']; ?>
-                            </h3>
+                        <p class="font-editorial text-sm text-[#A1A1AA] mb-6">
+                            <?php echo $era['subtitle']; ?>
+                        </p>
 
-                            <p class="text-sm text-zinc-400 mt-0.5 max-w-2xl">
-                                <?php echo $mod['subtitle']; ?>
-                            </p>
+                        <div class="py-3 px-4 rounded-[8px] bg-[#000000] border border-[#27272A] mb-6 flex items-center justify-between">
+                            <span class="font-mono-label text-[#A1A1AA]">PENCAPAIAN</span>
+                            <span class="font-mono-label text-white"><?php echo $era['stats']; ?></span>
                         </div>
+
+                        <ul class="space-y-3 mb-8">
+                            <?php foreach ($era['points'] as $pt): ?>
+                                <li class="flex items-start gap-2.5 text-sm text-[#D4D4D8]">
+                                    <span class="text-[#F97316] font-mono-label mt-0.5">✓</span>
+                                    <span><?php echo $pt; ?></span>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
                     </div>
 
-                    <!-- Right Controls -->
-                    <div class="flex items-center justify-between md:justify-end gap-3 pl-16 md:pl-0">
-                        <span class="font-mono-retro text-xs px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-zinc-300">
-                            <?php echo $mod['stack']; ?>
-                        </span>
-
-                        <?php if (!empty($mod['extra_url'])): ?>
-                            <a href="<?php echo $mod['extra_url']; ?>"
-                               class="px-3.5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono-retro text-xs font-bold transition"
-                               title="<?php echo $mod['extra_label']; ?>">
-                                <?php echo $mod['extra_label']; ?>
-                            </a>
-                        <?php endif; ?>
-
-                        <a href="<?php echo $mod['url']; ?>"
-                           class="px-5 py-2.5 rounded-full bg-white group-hover:bg-[#C8F938] text-[#09090B] font-extrabold text-xs tracking-wide transition inline-flex items-center gap-1.5">
-                            <span>Buka</span>
-                            <span>↗</span>
+                    <?php if (!empty($era['direct_url'])): ?>
+                        <a href="<?php echo $era['direct_url']; ?>"
+                           class="w-full text-center py-3 px-4 rounded-[8px] bg-[#F97316] hover:bg-[#EA580C] text-white font-mono-label transition">
+                            <?php echo $era['cta_label']; ?> →
                         </a>
-                    </div>
+                    <?php else: ?>
+                        <button type="button" onclick="jumpToFilter('<?php echo $era['filter_key']; ?>')"
+                                class="w-full text-center py-3 px-4 rounded-[8px] bg-[#000000] hover:border-[#F97316] border border-[#27272A] text-white font-mono-label transition cursor-pointer">
+                            <?php echo $era['cta_label']; ?> ↓
+                        </button>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         </div>
     </section>
 
-    <!-- SECTION 03: COLLECTIBLE WRAPPED POSTER CARD -->
-    <section id="poster" class="max-w-7xl mx-auto px-6 py-24 border-t border-white/10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-6 space-y-6">
-                <span class="font-mono-retro text-xs font-bold uppercase tracking-widest text-[#C8F938] block">
-                    03 // OFFICIAL RECAP POSTER
-                </span>
-                <h2 class="font-syne font-extrabold text-4xl sm:text-5xl text-white leading-tight">
-                    Kartu Wrapped Siap Dibagikan.
-                </h2>
-                <p class="text-zinc-300 text-base sm:text-lg leading-relaxed">
-                    Pilih palet warna kartu rekap khas Spotify Wrapped untuk menyimpan rangkuman perjalanan praktikum Jaringan Cerdas Multimedia semester ini.
-                </p>
+    <!-- Lexicon 24px Ruler Divider -->
+    <div class="lexicon-ruler w-full"></div>
 
-                <!-- Theme Switcher Buttons -->
-                <div class="space-y-3">
-                    <span class="font-mono-retro text-xs text-zinc-400 uppercase block">Pilih Tema Kartu:</span>
-                    <div class="flex flex-wrap gap-3">
-                        <button type="button" onclick="setPosterTheme('lime')"
-                                class="px-4 py-2.5 rounded-full bg-[#C8F938] text-[#09090B] font-extrabold text-xs cursor-pointer">
-                            Acid Lime
-                        </button>
-                        <button type="button" onclick="setPosterTheme('violet')"
-                                class="px-4 py-2.5 rounded-full bg-[#7C3AED] text-white font-extrabold text-xs cursor-pointer">
-                            Hyper Violet
-                        </button>
-                        <button type="button" onclick="setPosterTheme('coral')"
-                                class="px-4 py-2.5 rounded-full bg-[#FF4D6D] text-[#09090B] font-extrabold text-xs cursor-pointer">
-                            Coral Punch
-                        </button>
-                    </div>
+    <!-- SECTION 02: ALL 11 MODULES SHOWCASE (COMFORTABLE READING GRID) -->
+    <section id="modul-list" class="max-w-6xl mx-auto px-6 py-[80px]">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="font-mono-label text-[#F97316] block mb-2">02 // ARSIP LENGKAP</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-medium text-white">
+                    Seluruh Modul Praktikum (11)
+                </h2>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-filter="all"
+                            class="filter-pill active px-3.5 py-2 rounded-full border border-[#27272A] bg-[#191C21] font-mono-label text-white transition cursor-pointer">
+                        Semua (11)
+                    </button>
+                    <button type="button" data-filter="babak-1"
+                            class="filter-pill px-3.5 py-2 rounded-full border border-[#27272A] bg-[#191C21] font-mono-label text-[#A1A1AA] hover:text-white transition cursor-pointer">
+                        Era 01
+                    </button>
+                    <button type="button" data-filter="babak-2"
+                            class="filter-pill px-3.5 py-2 rounded-full border border-[#27272A] bg-[#191C21] font-mono-label text-[#A1A1AA] hover:text-white transition cursor-pointer">
+                        Era 02
+                    </button>
+                    <button type="button" data-filter="babak-3"
+                            class="filter-pill px-3.5 py-2 rounded-full border border-[#27272A] bg-[#191C21] font-mono-label text-[#A1A1AA] hover:text-white transition cursor-pointer">
+                        Era 03
+                    </button>
                 </div>
 
-                <div class="pt-2 flex flex-wrap gap-3">
-                    <button type="button" id="copy-wrapped-btn"
-                            class="px-6 py-3.5 rounded-full bg-white text-[#09090B] hover:bg-[#C8F938] font-extrabold text-xs uppercase tracking-wider transition cursor-pointer">
-                        Salin Link Wrapped
-                    </button>
-                    <button type="button" onclick="openStoryModal(5)"
-                            class="px-6 py-3.5 rounded-full bg-[#141418] border border-white/15 text-white hover:border-[#C8F938] font-bold text-xs uppercase tracking-wider transition cursor-pointer">
-                        Lihat di Story Mode
-                    </button>
+                <!-- Calm Search Box -->
+                <input type="text" id="module-search" placeholder="Cari modul..."
+                       class="px-4 py-2 rounded-[8px] bg-[#191C21] border border-[#27272A] text-sm text-white placeholder-[#A1A1AA] focus:outline-none focus:border-[#F97316]">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[16px]" id="modules-grid">
+            <?php foreach ($modules as $mod): ?>
+                <article class="module-item lexicon-card flex flex-col justify-between <?php echo $mod['featured'] ? 'border-l-2 border-l-[#F97316]' : ''; ?>"
+                         data-chapter="<?php echo $mod['chapter']; ?>"
+                         data-search="<?php echo strtolower($mod['title'] . ' ' . $mod['desc'] . ' ' . $mod['tag']); ?>">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono-label px-2.5 py-1 rounded-full bg-[#000000] border border-[#27272A] text-[#F97316]">
+                                #<?php echo $mod['num']; ?>
+                            </span>
+                            <span class="font-mono-label text-[#A1A1AA]">
+                                <?php echo $mod['tag']; ?>
+                            </span>
+                        </div>
+
+                        <span class="font-mono-label text-[#A1A1AA] block mb-1.5">
+                            <?php echo $mod['era']; ?>
+                        </span>
+
+                        <h3 class="font-display text-lg font-medium text-white leading-snug mb-2">
+                            <?php echo $mod['title']; ?>
+                        </h3>
+
+                        <p class="text-sm text-[#A1A1AA] leading-relaxed mb-6">
+                            <?php echo $mod['desc']; ?>
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-[#27272A] flex items-center gap-2">
+                        <a href="<?php echo $mod['url']; ?>"
+                           class="flex-1 text-center py-2.5 px-4 rounded-[8px] <?php echo $mod['featured'] ? 'bg-[#F97316] hover:bg-[#EA580C] text-white' : 'bg-[#000000] hover:border-[#F97316] border border-[#27272A] text-white'; ?> font-mono-label transition">
+                            Buka Modul →
+                        </a>
+
+                        <?php if (!empty($mod['extra_url'])): ?>
+                            <a href="<?php echo $mod['extra_url']; ?>"
+                               title="<?php echo $mod['extra_label']; ?>"
+                               class="py-2.5 px-3 rounded-[8px] bg-[#000000] border border-[#27272A] hover:border-[#F97316] text-[#A1A1AA] hover:text-white font-mono-label transition">
+                                +1
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
+    <!-- Lexicon 24px Ruler Divider -->
+    <div class="lexicon-ruler w-full"></div>
+
+    <!-- SECTION 03: COLLECTIBLE LEXICON WRAPPED SUMMARY CARD -->
+    <section id="wrapped-card" class="max-w-4xl mx-auto px-6 py-[80px]">
+        <div class="relative bg-[#191C21] border border-[#27272A] border-t-2 border-t-[#F97316] rounded-[8px] p-8 sm:p-10">
+            <span class="absolute -top-2.5 -left-2 text-[#F97316] font-mono-label select-none">+</span>
+            <span class="absolute -bottom-2.5 -right-2 text-[#F97316] font-mono-label select-none">+</span>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#27272A]">
+                <div>
+                    <span class="font-mono-label text-[#F97316] block mb-1">OFFICIAL SEMESTER RECAP</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-medium text-white">
+                        Apep — JCM Wrapped 2026
+                    </h2>
+                </div>
+                <span class="font-mono-label px-3.5 py-1.5 rounded-full bg-[#000000] border border-[#27272A] text-[#A1A1AA] self-start">
+                    11 / 11 MODUL TUNTAS
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-b border-[#27272A]">
+                <div>
+                    <span class="font-mono-label text-[#A1A1AA] block mb-1.5">TOP SOUNDTRACK</span>
+                    <p class="font-display text-base font-medium text-white">LANY — XXL & you</p>
+                    <p class="font-editorial text-sm text-[#A1A1AA] mt-0.5">Diputar di Webamp (Latihan 7.1)</p>
+                </div>
+                <div>
+                    <span class="font-mono-label text-[#A1A1AA] block mb-1.5">HIGHLIGHT APPS</span>
+                    <p class="font-display text-base font-medium text-white">Vision AI, Catur, TTS & Tetris</p>
+                    <p class="font-editorial text-sm text-[#A1A1AA] mt-0.5">Latihan 5.1, 6.1, 9.1, dan 10.1</p>
+                </div>
+                <div>
+                    <span class="font-mono-label text-[#A1A1AA] block mb-1.5">CROWN PROJECT</span>
+                    <p class="font-display text-base font-medium text-[#F97316]">Lexicon Multimedia Cloud</p>
+                    <p class="font-editorial text-sm text-[#A1A1AA] mt-0.5">PHP 8 + PostgreSQL + Storage</p>
                 </div>
             </div>
 
-            <!-- Collectible Wrapped Poster Card -->
-            <div class="lg:col-span-6 flex justify-center">
-                <div id="wrapped-poster"
-                     class="w-full max-w-[420px] rounded-[32px] p-8 bg-[#C8F938] text-[#09090B] wrapped-card-shadow transition-colors duration-300">
-                    <div class="flex items-center justify-between pb-6 border-b-2 border-current/20">
-                        <span class="font-syne font-extrabold text-xl tracking-tight">JCM WRAPPED</span>
-                        <span class="font-mono-retro text-xs font-bold px-3 py-1 rounded-full bg-[#09090B] text-white">
-                            2026
-                        </span>
-                    </div>
-
-                    <div class="py-6 border-b-2 border-current/20">
-                        <span class="font-mono-retro text-xs font-bold uppercase opacity-75 block mb-1">CREATOR</span>
-                        <h3 class="font-syne font-extrabold text-4xl tracking-tight">APEP</h3>
-                        <p class="font-mono-retro text-xs font-bold mt-1 opacity-80">JARINGAN CERDAS MULTIMEDIA</p>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4 py-6 border-b-2 border-current/20">
-                        <div>
-                            <span class="font-mono-retro text-[11px] font-bold uppercase opacity-75 block">TOP MODULES</span>
-                            <ol class="font-bold text-sm mt-2 space-y-1">
-                                <li>1. Pustaka Cloud (11.1)</li>
-                                <li>2. Vision AI Hunt (5.1)</li>
-                                <li>3. Webamp LANY (7.1)</li>
-                                <li>4. Tetris Klasik (10.1)</li>
-                                <li>5. Catur & TTS (6.1/9.1)</li>
-                            </ol>
-                        </div>
-                        <div class="flex flex-col justify-between">
-                            <div>
-                                <span class="font-mono-retro text-[11px] font-bold uppercase opacity-75 block">TOTAL MODUL</span>
-                                <span class="font-syne font-extrabold text-4xl block mt-1">11</span>
-                            </div>
-                            <div>
-                                <span class="font-mono-retro text-[11px] font-bold uppercase opacity-75 block">TOP VIBE</span>
-                                <span class="font-extrabold text-base block mt-0.5">AI & Arcade</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-5 flex items-center justify-between font-mono-retro text-xs font-bold">
-                        <span>jacem-wrapped.vercel.app</span>
-                        <span>★ VERIFIED</span>
-                    </div>
+            <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="font-editorial italic text-base text-[#A1A1AA]">
+                    “Dari baris PHP pertama hingga pustaka multimedia berbasis cloud.”
+                </p>
+                <div class="flex items-center gap-3">
+                    <button type="button" id="copy-link-btn"
+                            class="px-5 py-2.5 rounded-[8px] bg-[#F97316] hover:bg-[#EA580C] text-white font-mono-label transition cursor-pointer">
+                        Salin Link Wrapped
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-white/10 py-10">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono-retro">
-            <span>JCM WRAPPED 2026 — APEP</span>
-            <span>BUILT WITH PHP 8, TAILWIND & SUPABASE</span>
+    <footer class="border-t border-[#27272A] py-8">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-label text-[#A1A1AA]">
+            <span>LEXICON × JCM WRAPPED 2026 — APEP</span>
+            <span>JARINGAN CERDAS MULTIMEDIA</span>
         </div>
     </footer>
 
-    <!-- FULLSCREEN SPOTIFY-STYLE WRAPPED STORY MODAL -->
-    <div id="story-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xl items-center justify-center p-4">
-        <div class="relative w-full max-w-[420px] h-[86vh] max-h-[720px] rounded-[32px] overflow-hidden border-2 border-white/20 shadow-2xl flex flex-col justify-between p-6 story-mesh-1"
-             id="modal-story-surface">
-            <!-- Top Progress Bars & Close -->
-            <div class="relative z-20">
-                <div class="grid grid-cols-6 gap-1.5 mb-4" id="modal-progress-bars"></div>
+    <!-- CALM FULLSCREEN STORY THEATER MODAL -->
+    <div id="story-theater" class="fixed inset-0 z-50 hidden bg-[#000000]/92 backdrop-blur-md items-center justify-center p-4">
+        <div id="theater-surface"
+             class="relative w-full max-w-[420px] rounded-[8px] border border-[#27272A] p-6 sm:p-8 flex flex-col justify-between min-h-[540px] story-bg-1">
+            <!-- Top Progress & Close -->
+            <div>
+                <div class="grid grid-cols-6 gap-1.5 mb-5" id="theater-bars"></div>
                 <div class="flex items-center justify-between">
-                    <span class="font-mono-retro text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-black/40 text-white">
-                        APEP • JCM WRAPPED
-                    </span>
-                    <button type="button" onclick="closeStoryModal()"
-                            class="w-9 h-9 rounded-full bg-black/50 hover:bg-black text-white font-bold text-sm flex items-center justify-center cursor-pointer">
-                        ✕
+                    <span class="font-mono-label text-[#F97316]">JCM WRAPPED // STORY MODE</span>
+                    <button type="button" onclick="closeStoryTheater()"
+                            class="px-2.5 py-1 rounded-[8px] bg-[#000000] border border-[#27272A] hover:border-[#F97316] text-white font-mono-label cursor-pointer">
+                        Tutup ✕
                     </button>
                 </div>
             </div>
 
-            <!-- Tap Zones (Left / Right) -->
-            <div onclick="prevModalSlide()" class="absolute inset-y-20 left-0 w-1/3 z-10 cursor-pointer" title="Sebelumnya"></div>
-            <div onclick="nextModalSlide()" class="absolute inset-y-20 right-0 w-2/3 z-10 cursor-pointer" title="Berikutnya"></div>
+            <!-- Theater Body -->
+            <div id="theater-content" class="my-auto py-6"></div>
 
-            <!-- Modal Story Slide Content -->
-            <div id="modal-story-content" class="relative z-0 my-auto py-6"></div>
-
-            <!-- Bottom Modal Controls -->
-            <div class="relative z-20 flex items-center justify-between pt-4 border-t border-white/20">
-                <button type="button" onclick="prevModalSlide()"
-                        class="px-4 py-2 rounded-full bg-black/50 hover:bg-black text-white font-mono-retro text-xs font-bold cursor-pointer">
-                    ← Back
+            <!-- Theater Footer Controls -->
+            <div class="pt-4 border-t border-[#27272A] flex items-center justify-between">
+                <button type="button" onclick="stepTheater(-1)"
+                        class="px-4 py-2 rounded-[8px] bg-[#000000] border border-[#27272A] hover:border-[#F97316] text-white font-mono-label cursor-pointer">
+                    ← Prev
                 </button>
-                <span id="modal-slide-counter" class="font-mono-retro text-xs font-bold text-white">1 / 6</span>
-                <button type="button" onclick="nextModalSlide()"
-                        class="px-5 py-2 rounded-full bg-white text-black hover:bg-[#C8F938] font-mono-retro text-xs font-bold cursor-pointer">
+                <span id="theater-counter" class="font-mono-label text-[#A1A1AA]">01 / 06</span>
+                <button type="button" onclick="stepTheater(1)"
+                        class="px-5 py-2 rounded-[8px] bg-[#F97316] hover:bg-[#EA580C] text-white font-mono-label cursor-pointer">
                     Next →
                 </button>
             </div>
@@ -753,242 +666,208 @@ $modules = [
     </div>
 
     <script>
-        // Data 6 Slide ala Spotify / YouTube Wrapped
-        const wrappedSlides = [
+        const stories = [
             {
-                mesh: 'story-mesh-1',
-                kicker: 'SLIDE 01 / 06 • THE OPENER',
-                title: '11 Modul.<br>1 Semester.<br>Zero Skip.',
-                desc: 'Dari skrip PHP pertama di Latihan 1.1 hingga deployment cloud di Latihan 11.1, semua tuntas dikerjakan oleh Apep.',
-                badge: 'JCM 2026 RECAP'
+                bg: 'story-bg-1',
+                label: 'SLIDE 01 // RINGKASAN SEMESTER',
+                title: '11 Modul.<br>1 Semester.<br>Tuntas.',
+                body: 'Seluruh rangkaian praktikum Jaringan Cerdas Multimedia milik Apep berhasil diselesaikan dari Latihan 1.1 hingga Latihan 11.1.'
             },
             {
-                mesh: 'story-mesh-2',
-                kicker: 'SLIDE 02 / 06 • TOP GENRE',
-                title: 'Creative AI &<br>Web Games.',
-                desc: 'Kamu mengubah browser menjadi arena interaktif: deteksi objek real-time dengan TensorFlow.js MobileNet di Vision AI (Latihan 5.1).',
-                badge: 'AI + INTERACTIVE'
+                bg: 'story-bg-2',
+                label: 'SLIDE 02 // EKSPERIMEN AI',
+                title: 'Vision AI<br>Object Hunt.',
+                body: 'Pada Latihan 5.1, browser diubah menjadi pemindai objek real-time menggunakan TensorFlow.js dan model MobileNet.'
             },
             {
-                mesh: 'story-mesh-3',
-                kicker: 'SLIDE 03 / 06 • SOUNDTRACK',
+                bg: 'story-bg-3',
+                label: 'SLIDE 03 // SOUNDTRACK NGODING',
                 title: 'LANY — XXL<br>& you.',
-                desc: 'Dua lagu andalan yang menemani sesi ngoding, terpasang langsung di pemutar Webamp klasik pada Latihan 7.1.',
-                badge: 'ON REPEAT'
+                body: 'Dua trek audio favorit yang terintegrasi langsung ke dalam pemutar musik klasik Webamp pada modul Latihan 7.1.'
             },
             {
-                mesh: 'story-mesh-5',
-                kicker: 'SLIDE 04 / 06 • ARCADE ERA',
+                bg: 'story-bg-4',
+                label: 'SLIDE 04 // GIM INTERAKTIF',
                 title: 'Catur, TTS,<br>& Tetris.',
-                desc: 'Tiga permainan klasik (Latihan 6.1, 9.1, dan 10.1) membuktikan eksplorasi logika JavaScript dan HTML5 Canvas yang solid.',
-                badge: '3 PLAYABLE GAMES'
+                body: 'Tiga gim berbasis web (Latihan 6.1, 9.1, dan 10.1) menguji logika pergerakan, grid papan, dan interaksi keyboard.'
             },
             {
-                mesh: 'story-mesh-4',
-                kicker: 'SLIDE 05 / 06 • CROWN PROJECT',
-                title: 'Pustaka<br>Multimedia<br>Cloud.',
-                desc: 'Latihan 11.1 menjadi proyek puncak dengan arsitektur CRUD PHP 8, PostgreSQL, dan Supabase Storage.',
-                badge: 'FINAL MILESTONE'
+                bg: 'story-bg-5',
+                label: 'SLIDE 05 // PROYEK PUNCAK',
+                title: 'Lexicon Cloud<br>Multimedia.',
+                body: 'Latihan 11.1 menghadirkan sistem manajemen aset lengkap dengan PHP 8, PostgreSQL, dan Supabase Storage.'
             },
             {
-                mesh: 'story-mesh-6',
-                kicker: 'SLIDE 06 / 06 • WRAPPED COMPLETE',
-                title: 'Siap Eksplor<br>Semua Karya?',
-                desc: 'Pilih modul mana pun di halaman landing page atau langsung uji aplikasi CRUD utama di Latihan 11.1.',
-                badge: 'APEP • 2026'
+                bg: 'story-bg-6',
+                label: 'SLIDE 06 // SIAP DIEKSPLORASI',
+                title: 'Semua Karya<br>Dalam Satu Portal.',
+                body: 'Pilih modul mana pun di halaman ini untuk mencoba langsung setiap aplikasi yang telah dibangun.'
             }
         ];
 
-        // 1. Inline Story Card Logic
-        let currentInlineSlide = 0;
+        // Inline Story Deck
+        let inlineIdx = 0;
+        function renderInline() {
+            const s = stories[inlineIdx];
+            const frame = document.getElementById('inline-story-frame');
+            const content = document.getElementById('inline-story-content');
+            const counter = document.getElementById('inline-counter');
+            const bars = document.getElementById('inline-bars').children;
 
-        function renderInlineSlide() {
-            const slide = wrappedSlides[currentInlineSlide];
-            const card = document.getElementById('inline-story-card');
-            const body = document.getElementById('inline-story-body');
-            const indicator = document.getElementById('inline-slide-indicator');
-            const bars = document.getElementById('inline-progress-bars').children;
-
-            card.className = `relative h-[530px] rounded-[24px] overflow-hidden p-6 flex flex-col justify-between transition-all duration-500 ${slide.mesh}`;
-
+            frame.className = `h-[470px] rounded-[8px] border border-[#27272A] p-6 flex flex-col justify-between transition-all duration-300 ${s.bg}`;
             for (let i = 0; i < bars.length; i++) {
-                const fill = bars[i].firstElementChild;
-                fill.style.width = i <= currentInlineSlide ? '100%' : '0%';
+                bars[i].firstElementChild.style.width = i <= inlineIdx ? '100%' : '0%';
             }
 
-            const textColor = slide.mesh === 'story-mesh-4' ? 'text-[#09090B]' : 'text-white';
-            const descColor = slide.mesh === 'story-mesh-4' ? 'text-[#09090B]/85' : 'text-zinc-200';
-
-            body.innerHTML = `
-                <span class="font-mono-retro text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-black/35 text-[#C8F938] inline-block mb-3">
-                    ${slide.badge}
-                </span>
-                <h2 class="font-syne font-extrabold text-4xl leading-tight ${textColor} mb-3">
-                    ${slide.title}
-                </h2>
-                <p class="text-sm ${descColor} leading-relaxed">
-                    ${slide.desc}
-                </p>
+            content.innerHTML = `
+                <span class="font-mono-label text-[#F97316] block mb-3">${s.label}</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-medium text-white leading-[1.08] mb-4">${s.title}</h2>
+                <p class="font-editorial text-base text-[#D4D4D8] leading-relaxed">${s.body}</p>
             `;
-            indicator.textContent = `${currentInlineSlide + 1} / ${wrappedSlides.length}`;
+            counter.textContent = `0${inlineIdx + 1} / 0${stories.length}`;
         }
 
-        function nextInlineSlide() {
-            currentInlineSlide = (currentInlineSlide + 1) % wrappedSlides.length;
-            renderInlineSlide();
+        function stepInline(dir) {
+            inlineIdx = (inlineIdx + dir + stories.length) % stories.length;
+            renderInline();
         }
 
-        function prevInlineSlide() {
-            currentInlineSlide = (currentInlineSlide - 1 + wrappedSlides.length) % wrappedSlides.length;
-            renderInlineSlide();
-        }
+        // Fullscreen Story Theater
+        let theaterIdx = 0;
+        let theaterTimer = null;
 
-        // 2. Fullscreen Story Modal Logic
-        let currentModalSlide = 0;
-        let modalTimer = null;
-
-        function openStoryModal(startIndex = 0) {
-            currentModalSlide = startIndex;
-            const modal = document.getElementById('story-modal');
+        function openStoryTheater(idx = 0) {
+            theaterIdx = idx;
+            const modal = document.getElementById('story-theater');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            renderModalSlide();
-            startModalAutoPlay();
+            renderTheater();
+            resetTheaterTimer();
         }
 
-        function closeStoryModal() {
-            const modal = document.getElementById('story-modal');
+        function closeStoryTheater() {
+            const modal = document.getElementById('story-theater');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            clearInterval(modalTimer);
+            clearInterval(theaterTimer);
         }
 
-        function startModalAutoPlay() {
-            clearInterval(modalTimer);
-            modalTimer = setInterval(() => {
-                if (currentModalSlide < wrappedSlides.length - 1) {
-                    currentModalSlide++;
-                    renderModalSlide();
+        function resetTheaterTimer() {
+            clearInterval(theaterTimer);
+            theaterTimer = setInterval(() => {
+                if (theaterIdx < stories.length - 1) {
+                    theaterIdx++;
+                    renderTheater();
                 } else {
-                    clearInterval(modalTimer);
+                    clearInterval(theaterTimer);
                 }
-            }, 4500);
+            }, 5000);
         }
 
-        function renderModalSlide() {
-            const slide = wrappedSlides[currentModalSlide];
-            const surface = document.getElementById('modal-story-surface');
-            const content = document.getElementById('modal-story-content');
-            const counter = document.getElementById('modal-slide-counter');
-            const progressWrap = document.getElementById('modal-progress-bars');
+        function renderTheater() {
+            const s = stories[theaterIdx];
+            const surface = document.getElementById('theater-surface');
+            const content = document.getElementById('theater-content');
+            const counter = document.getElementById('theater-counter');
+            const bars = document.getElementById('theater-bars');
 
-            surface.className = `relative w-full max-w-[420px] h-[86vh] max-h-[720px] rounded-[32px] overflow-hidden border-2 border-white/20 shadow-2xl flex flex-col justify-between p-6 transition-all duration-500 ${slide.mesh}`;
-
-            progressWrap.innerHTML = wrappedSlides.map((_, idx) => `
-                <div class="h-1.5 rounded-full bg-white/30 overflow-hidden">
-                    <div class="h-full bg-white transition-all duration-300" style="width: ${idx <= currentModalSlide ? '100%' : '0%'}"></div>
+            surface.className = `relative w-full max-w-[420px] rounded-[8px] border border-[#27272A] p-6 sm:p-8 flex flex-col justify-between min-h-[540px] transition-all duration-300 ${s.bg}`;
+            bars.innerHTML = stories.map((_, i) => `
+                <div class="h-1 rounded-full bg-[#27272A] overflow-hidden">
+                    <div class="h-full bg-[#F97316] transition-all duration-300" style="width: ${i <= theaterIdx ? '100%' : '0%'}"></div>
                 </div>
             `).join('');
 
-            const textColor = slide.mesh === 'story-mesh-4' ? 'text-[#09090B]' : 'text-white';
-            const descColor = slide.mesh === 'story-mesh-4' ? 'text-[#09090B]/90' : 'text-zinc-100';
-
             content.innerHTML = `
-                <span class="font-mono-retro text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-black/45 text-[#C8F938] inline-block mb-4">
-                    ${slide.kicker}
-                </span>
-                <h2 class="font-syne font-extrabold text-5xl leading-[1.02] ${textColor} mb-5">
-                    ${slide.title}
-                </h2>
-                <p class="text-base ${descColor} leading-relaxed">
-                    ${slide.desc}
-                </p>
-                ${currentModalSlide === wrappedSlides.length - 1 ? `
+                <span class="font-mono-label text-[#F97316] block mb-3">${s.label}</span>
+                <h2 class="font-display text-4xl font-medium text-white leading-[1.06] mb-4">${s.title}</h2>
+                <p class="font-editorial text-lg text-[#D4D4D8] leading-relaxed">${s.body}</p>
+                ${theaterIdx === stories.length - 1 ? `
                     <div class="mt-6">
-                        <a href="latihan11.1/list.php" class="inline-block px-6 py-3.5 rounded-full bg-[#C8F938] text-[#09090B] font-extrabold text-xs uppercase tracking-wider">
-                            Buka Latihan 11.1 Sekarang ↗
+                        <a href="latihan11.1/list.php" class="inline-block px-5 py-3 rounded-[8px] bg-[#F97316] hover:bg-[#EA580C] text-white font-mono-label transition">
+                            Buka Latihan 11.1 Sekarang →
                         </a>
                     </div>
                 ` : ''}
             `;
-            counter.textContent = `${currentModalSlide + 1} / ${wrappedSlides.length}`;
+            counter.textContent = `0${theaterIdx + 1} / 0${stories.length}`;
         }
 
-        function nextModalSlide() {
-            if (currentModalSlide < wrappedSlides.length - 1) {
-                currentModalSlide++;
-                renderModalSlide();
-                startModalAutoPlay();
-            } else {
-                closeStoryModal();
-            }
-        }
-
-        function prevModalSlide() {
-            if (currentModalSlide > 0) {
-                currentModalSlide--;
-                renderModalSlide();
-                startModalAutoPlay();
+        function stepTheater(dir) {
+            const next = theaterIdx + dir;
+            if (next >= 0 && next < stories.length) {
+                theaterIdx = next;
+                renderTheater();
+                resetTheaterTimer();
+            } else if (next >= stories.length) {
+                closeStoryTheater();
             }
         }
 
         document.addEventListener('keydown', (e) => {
-            const modal = document.getElementById('story-modal');
+            const modal = document.getElementById('story-theater');
             if (!modal.classList.contains('hidden')) {
-                if (e.key === 'ArrowRight') nextModalSlide();
-                if (e.key === 'ArrowLeft') prevModalSlide();
-                if (e.key === 'Escape') closeStoryModal();
+                if (e.key === 'ArrowRight') stepTheater(1);
+                if (e.key === 'ArrowLeft') stepTheater(-1);
+                if (e.key === 'Escape') closeStoryTheater();
             }
         });
 
-        // 3. Tracklist Filter Pills
-        const trackPills = document.querySelectorAll('.track-pill');
-        const trackRows = document.querySelectorAll('.track-row');
+        // Module Filter & Search
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const moduleItems = document.querySelectorAll('.module-item');
+        const searchInput = document.getElementById('module-search');
+        let activeChapter = 'all';
 
-        trackPills.forEach(pill => {
-            pill.addEventListener('click', () => {
-                trackPills.forEach(p => {
-                    p.classList.remove('active');
-                    p.classList.add('text-zinc-300');
-                });
-                pill.classList.add('active');
-                pill.classList.remove('text-zinc-300');
-
-                const filter = pill.dataset.filter;
-                trackRows.forEach(row => {
-                    row.style.display = (filter === 'all' || row.dataset.chapter === filter) ? 'flex' : 'none';
-                });
+        function applyModuleFilter() {
+            const q = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            moduleItems.forEach(item => {
+                const matchChapter = (activeChapter === 'all' || item.dataset.chapter === activeChapter);
+                const matchQuery = (!q || item.dataset.search.includes(q));
+                item.style.display = (matchChapter && matchQuery) ? 'flex' : 'none';
             });
-        });
-
-        // 4. Collectible Poster Theme Switcher
-        function setPosterTheme(theme) {
-            const poster = document.getElementById('wrapped-poster');
-            poster.classList.remove('bg-[#C8F938]', 'bg-[#7C3AED]', 'bg-[#FF4D6D]', 'text-[#09090B]', 'text-white');
-
-            if (theme === 'lime') {
-                poster.classList.add('bg-[#C8F938]', 'text-[#09090B]');
-            } else if (theme === 'violet') {
-                poster.classList.add('bg-[#7C3AED]', 'text-white');
-            } else if (theme === 'coral') {
-                poster.classList.add('bg-[#FF4D6D]', 'text-[#09090B]');
-            }
         }
 
-        // 5. Copy Link Wrapped
-        const copyWrappedBtn = document.getElementById('copy-wrapped-btn');
-        if (copyWrappedBtn) {
-            copyWrappedBtn.addEventListener('click', () => {
+        function setFilter(chapter) {
+            activeChapter = chapter;
+            filterPills.forEach(p => {
+                if (p.dataset.filter === chapter) {
+                    p.classList.add('active', 'text-white');
+                    p.classList.remove('text-[#A1A1AA]');
+                } else {
+                    p.classList.remove('active', 'text-white');
+                    p.classList.add('text-[#A1A1AA]');
+                }
+            });
+            applyModuleFilter();
+        }
+
+        function jumpToFilter(chapter) {
+            setFilter(chapter);
+            document.getElementById('modul-list').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => setFilter(pill.dataset.filter));
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyModuleFilter);
+        }
+
+        // Copy Link Wrapped
+        const copyBtn = document.getElementById('copy-link-btn');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
                 navigator.clipboard.writeText(window.location.origin).then(() => {
-                    const orig = copyWrappedBtn.textContent;
-                    copyWrappedBtn.textContent = 'LINK TERSALIN ✓';
-                    setTimeout(() => { copyWrappedBtn.textContent = orig; }, 2000);
+                    const orig = copyBtn.textContent;
+                    copyBtn.textContent = 'Link Tersalin ✓';
+                    setTimeout(() => { copyBtn.textContent = orig; }, 2000);
                 });
             });
         }
 
-        // Init first inline slide
-        renderInlineSlide();
+        renderInline();
     </script>
 </body>
 </html>

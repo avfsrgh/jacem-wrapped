@@ -1,4 +1,6 @@
 <?php
+header('Content-Type: text/html; charset=UTF-8');
+
 $rootDir = realpath(__DIR__ . '/..');
 $uriPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uriPath = rawurldecode($uriPath);
@@ -6,7 +8,9 @@ $uriPath = rawurldecode($uriPath);
 if ($uriPath === '/' || $uriPath === '') {
     $target = $rootDir . '/index.php';
 } else {
-    $candidate = $rootDir . $uriPath;
+    $cleanPath = rtrim($uriPath, '/');
+    $candidate = $rootDir . $cleanPath;
+
     if (is_dir($candidate)) {
         if (file_exists($candidate . '/index.php')) {
             $target = $candidate . '/index.php';

@@ -93,63 +93,100 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>AI Web Network & Server Scanner</title>
+    <title>AI Web Network & Server Scanner — Latihan 3.3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #E5E5E5;
+            background-image: radial-gradient(rgba(5,5,5,0.085) 1px, transparent 1px);
+            background-size: 16px 16px;
+            color: #111827;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-display { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; }
+        .font-label { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 600; line-height: 1.2; }
+        .sys-card {
+            background: #EDEDED;
+            border: 1px solid rgba(5,5,5,0.1);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px -15px rgba(5,5,5,0.12);
+        }
+        .sys-nested {
+            background: #E2E2E2;
+            border: 1px solid rgba(5,5,5,0.08);
+            border-radius: 12px;
+        }
+    </style>
 </head>
-<body class="bg-gradient-to-br from-black via-gray-900 to-gray-800 text-gray-100 min-h-screen p-6 font-sans">
-    
-    <!-- Elemen dekoratif untuk memperkuat efek kaca -->
-    <div class="fixed top-20 left-20 w-72 h-72 bg-gray-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 pointer-events-none"></div>
-    <div class="fixed bottom-20 right-20 w-72 h-72 bg-white rounded-full mix-blend-overlay filter blur-3xl opacity-10 pointer-events-none"></div>
+<body class="min-h-screen px-4 py-8 sm:px-6 lg:py-12">
 
-    <div class="max-w-3xl mx-auto relative z-10">
-        <h1 class="text-3xl font-bold mb-2 text-white drop-shadow-md">AI Network & Server Scanner</h1>
-        <p class="text-gray-400 mb-8 drop-shadow-sm">Praktikum Jaringan Cerdas Multimedia: Deteksi Jaringan & Hardware Server Target via PHP.</p>
+    <div class="max-w-4xl mx-auto space-y-6">
+        <header class="sys-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="font-label text-[#4B5563] uppercase tracking-wider block mb-1">LATIHAN 3.3 • LOGIKA &amp; DATA</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#111827] leading-tight">AI Network &amp; Server Scanner</h1>
+            </div>
+            <a href="../index.php" class="font-label px-4 py-2.5 rounded-[8px] bg-[#050505] hover:bg-zinc-800 text-[#EDEDED] transition self-start sm:self-center shrink-0">
+                ← Wrapped
+            </a>
+        </header>
 
-        <!-- Form Input (Frosted Glass) -->
-        <form method="POST" class="bg-white/5 backdrop-blur-lg border border-white/10 p-6 rounded-2xl shadow-2xl mb-6 flex flex-col sm:flex-row gap-4">
-            <input type="text" name="url" placeholder="Contoh: github.com atau google.com" required
-                   class="flex-1 bg-black/40 border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-white focus:bg-white/10 transition shadow-inner">
-            <button type="submit" class="bg-white/10 hover:bg-white/20 border border-white/20 px-8 py-3 rounded-lg font-bold text-white transition backdrop-blur-md shadow-lg">
-                Scan Target
-            </button>
-        </form>
+        <section class="sys-card space-y-4">
+            <p class="text-sm text-[#4B5563]">Praktikum Jaringan Cerdas Multimedia: Deteksi jaringan &amp; hardware server target via PHP.</p>
+            <form method="POST" class="sys-nested p-4 sm:p-5 flex flex-col sm:flex-row gap-3">
+                <input type="text" name="url" placeholder="Contoh: github.com atau google.com" required
+                       class="flex-1 bg-[#EDEDED] border border-black/15 rounded-[8px] px-4 py-3 text-[#111827] placeholder-[#4B5563] focus:outline-none focus:border-[#050505] transition">
+                <button type="submit" class="font-label bg-[#050505] hover:bg-zinc-800 px-8 py-3 rounded-[8px] text-[#EDEDED] uppercase transition cursor-pointer">
+                    Scan Target
+                </button>
+            </form>
+        </section>
 
         <?php if ($error): ?>
-            <div class="bg-red-900/40 backdrop-blur-md border border-red-500/50 text-gray-200 p-4 rounded-xl mb-6 shadow-lg">
+            <div class="sys-nested border-dashed border-[#050505] p-4 text-sm font-medium text-[#111827]">
                 <?= $error ?>
             </div>
         <?php endif; ?>
 
-        <!-- Hasil Analisis (Frosted Glass) -->
         <?php if ($result): ?>
-            <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6 shadow-2xl space-y-6">
-                <div class="border-b border-white/10 pb-4">
-                    <h2 class="text-xl font-bold text-white tracking-wide">Hasil Analisis untuk: <?= htmlspecialchars($result['domain']) ?></h2>
-                    <span class="text-xs text-gray-400 font-medium tracking-widest uppercase">IP Server: <?= $result['ip'] ?> | HTTP Status: <?= $result['http_code'] ?></span>
+            <section class="sys-card space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/10 pb-4">
+                    <div>
+                        <span class="font-label text-[#4B5563] uppercase block mb-1">HASIL ANALISIS</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#111827]"><?= htmlspecialchars($result['domain']) ?></h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-label px-3 py-1 rounded-full bg-[#E2E2E2] border border-black/10 text-[#111827]">IP: <?= $result['ip'] ?></span>
+                        <span class="font-label px-3 py-1 rounded-full bg-[#050505] text-[#EDEDED]">HTTP <?= $result['http_code'] ?></span>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="bg-black/30 border border-white/10 p-5 rounded-xl shadow-inner backdrop-blur-sm">
-                        <span class="text-sm text-gray-400 font-medium">Latensi Jaringan</span>
-                        <p class="text-2xl font-bold text-white mt-1"><?= $result['latency'] === -1 ? 'Timeout' : $result['latency'] . ' ms' ?></p>
+                    <div class="sys-nested p-5">
+                        <span class="font-label text-[#4B5563] uppercase block mb-2">Latensi Jaringan</span>
+                        <p class="font-display text-3xl font-semibold text-[#111827]"><?= $result['latency'] === -1 ? 'Timeout' : $result['latency'] . ' ms' ?></p>
                     </div>
-                    <div class="bg-black/30 border border-white/10 p-5 rounded-xl shadow-inner backdrop-blur-sm">
-                        <span class="text-sm text-gray-400 font-medium">Kualitas Jaringan (AI)</span>
-                        <p class="text-lg font-bold text-white mt-1"><?= $result['network_quality'] ?></p>
+                    <div class="sys-nested p-5">
+                        <span class="font-label text-[#4B5563] uppercase block mb-2">Kualitas Jaringan (AI)</span>
+                        <p class="text-base font-semibold text-[#111827] mt-1"><?= $result['network_quality'] ?></p>
                     </div>
-                    <div class="bg-black/30 border border-white/10 p-5 rounded-xl shadow-inner backdrop-blur-sm">
-                        <span class="text-sm text-gray-400 font-medium">Skor Kesehatan</span>
-                        <p class="text-2xl font-bold text-white mt-1"><?= $result['ai_score'] ?> / 100</p>
+                    <div class="sys-nested p-5">
+                        <span class="font-label text-[#4B5563] uppercase block mb-2">Skor Kesehatan</span>
+                        <p class="font-display text-3xl font-semibold text-[#111827]"><?= $result['ai_score'] ?> / 100</p>
                     </div>
                 </div>
 
-                <div class="bg-black/30 border border-white/10 p-5 rounded-xl space-y-3 shadow-inner backdrop-blur-sm">
-                    <h3 class="font-bold text-white border-b border-gray-700 pb-2">Estimasi Server & Hardware (Rule-Based AI):</h3>
-                    <p class="text-sm text-gray-300"><strong class="text-gray-100">Web Server Signature:</strong> <?= htmlspecialchars($result['server_software']) ?></p>
-                    <p class="text-sm text-gray-300"><strong class="text-gray-100">Prediksi Kapasitas Hardware:</strong> <?= $result['predicted_hardware'] ?></p>
+                <div class="sys-nested p-5 space-y-2">
+                    <h3 class="font-label uppercase text-[#111827] border-b border-black/10 pb-2">Estimasi Server &amp; Hardware (Rule-Based AI)</h3>
+                    <p class="text-sm text-[#4B5563]"><strong class="text-[#111827]">Web Server Signature:</strong> <?= htmlspecialchars($result['server_software']) ?></p>
+                    <p class="text-sm text-[#4B5563]"><strong class="text-[#111827]">Prediksi Kapasitas Hardware:</strong> <?= $result['predicted_hardware'] ?></p>
                 </div>
-            </div>
+            </section>
         <?php endif; ?>
     </div>
 </body>

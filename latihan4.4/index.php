@@ -58,179 +58,116 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Narasi - AMOLED Pixel</title>
-    
-    <!-- Google Fonts: Pixelify Sans, Silkscreen, VT323 -->
+    <title>Sistem Narasi (TTS) — Latihan 4.4</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        void: '#000000',
-                        surface: '#0A0A0A',
-                        surfaceRaised: '#141414',
-                        borderDef: '#2A2A2A',
-                        borderStr: '#4A4A4A',
-                        gray500: '#6B6B6B',
-                        gray300: '#A3A3A3',
-                        gray100: '#E5E5E5',
-                        white: '#FFFFFF'
-                    },
-                    fontFamily: {
-                        display: ['"Pixelify Sans"', 'monospace'],
-                        body: ['"Pixelify Sans"', 'monospace'],
-                        label: ['"Silkscreen"', 'monospace'],
-                        mono: ['"VT323"', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Pengaturan Pixel AMOLED Spesifik */
-        html, body {
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+        body {
+            background-color: #E5E5E5;
+            background-image: radial-gradient(rgba(5,5,5,0.085) 1px, transparent 1px);
+            background-size: 16px 16px;
+            color: #111827;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
-        
-        .pixel-shadow {
-            box-shadow: 4px 4px 0 var(--borderStr);
+        .font-display { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; }
+        .font-label { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 600; line-height: 1.2; }
+        .sys-card {
+            background: #EDEDED;
+            border: 1px solid rgba(5,5,5,0.1);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px -15px rgba(5,5,5,0.12);
         }
-        .pixel-shadow:hover {
-            box-shadow: 6px 6px 0 var(--borderStr);
-        }
-        .pixel-shadow:active {
-            box-shadow: none;
-            transform: translate(4px, 4px);
-        }
-        
-        /* Animasi Stepped */
-        .stepped-transition {
-            transition-property: all;
-            transition-duration: 150ms;
-            transition-timing-function: steps(4);
-        }
-        
-        /* Kustomisasi Scrollbar (Opsional) */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #000000;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #4A4A4A;
-            border-radius: 0;
+        .sys-nested {
+            background: #E2E2E2;
+            border: 1px solid rgba(5,5,5,0.08);
+            border-radius: 12px;
         }
     </style>
 </head>
-<body class="bg-void text-gray100 font-body text-[18px] leading-[1.6] selection:bg-white selection:text-void">
+<body class="min-h-screen px-4 py-8 sm:px-6 lg:py-12">
 
-    <div class="max-w-[1200px] mx-auto px-6 md:px-12 py-12 md:py-24">
-        
-        <!-- Header -->
-        <header class="mb-16 md:mb-24 border-b-2 border-borderDef pb-8">
-            <h1 class="font-display font-bold text-[40px] md:text-[56px] text-white mb-4 uppercase">
-                Sistem Narasi
-            </h1>
-            <p class="text-gray300 text-[18px] max-w-[60ch]">
-                Antarmuka pemrosesan Text-to-Speech (TTS) via PHP.
-            </p>
+    <div class="max-w-5xl mx-auto space-y-6">
+        <header class="sys-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="font-label text-[#4B5563] uppercase tracking-wider block mb-1">LATIHAN 4.4 • TEXT-TO-SPEECH</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-semibold text-[#111827] leading-tight">Sistem Narasi</h1>
+                <p class="text-sm text-[#4B5563] mt-1">Antarmuka pemrosesan Text-to-Speech (TTS) via PHP.</p>
+            </div>
+            <a href="../index.php" class="font-label px-4 py-2.5 rounded-[8px] bg-[#050505] hover:bg-zinc-800 text-[#EDEDED] transition self-start sm:self-center shrink-0">
+                ← Wrapped
+            </a>
         </header>
 
-        <!-- Main Content Layout (12 Columns) -->
-        <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-            
-            <!-- Left Section: Flashcards (Span 6) -->
-            <div class="lg:col-span-6 space-y-8">
-                <section>
-                    <div class="border-b-2 border-borderStr pb-4 mb-6">
-                        <h2 class="font-display font-semibold text-[24px] text-white">DATA LATIH</h2>
-                    </div>
-                    
-                    <div class="grid grid-cols-1 gap-4">
-                        <?php foreach ($flashcards as $index => $card_text): ?>
-                            <form action="" method="POST" class="m-0">
-                                <input type="hidden" name="flashcard_text" value="<?php echo htmlspecialchars($card_text); ?>">
-                                <!-- Card: bg Surface, border 2px, radius 0 -->
-                                <button type="submit" class="w-full text-left p-6 bg-surface border-2 border-borderDef rounded-none hover:border-white hover:bg-surfaceRaised stepped-transition outline-none">
-                                    <span class="block font-label text-[12px] uppercase text-gray300 mb-3 tracking-[0.08em]">
-                                        KARTU <?php echo sprintf("%02d", $index + 1); ?>
-                                    </span>
-                                    <span class="block text-gray100 text-[18px] leading-[1.6]">
-                                        "<?php echo htmlspecialchars($card_text); ?>"
-                                    </span>
-                                </button>
-                            </form>
-                        <?php endforeach; ?>
-                    </div>
-                </section>
-            </div>
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Section: Flashcards -->
+            <section class="lg:col-span-6 sys-card space-y-4">
+                <div class="flex items-center justify-between border-b border-black/10 pb-3">
+                    <h2 class="font-display text-2xl font-semibold text-[#111827]">Data Latih</h2>
+                    <span class="font-label px-3 py-1 rounded-full bg-[#E2E2E2] border border-black/10 text-[#4B5563]"><?= count($flashcards) ?> KARTU</span>
+                </div>
 
-            <!-- Right Section: Custom Input & Result (Span 6) -->
-            <div class="lg:col-span-6 space-y-12 mt-8 lg:mt-0">
-                
-                <section>
-                    <div class="border-b-2 border-borderStr pb-4 mb-6">
-                        <h2 class="font-display font-semibold text-[24px] text-white">INPUT MANUAL</h2>
-                    </div>
-                    
-                    <!-- Input Form -->
-                    <form action="" method="POST" class="bg-surface border-2 border-borderDef p-6 md:p-8">
-                        <label for="custom_text" class="block font-label text-[16px] tracking-[0.08em] uppercase text-gray100 mb-4">
-                            TEKS TARGET
-                        </label>
-                        <!-- Textarea: bg Void, border tebal 2px -->
-                        <textarea name="custom_text" id="custom_text" rows="4" placeholder="KETIK PARAMETER TEKS..."
-                                  class="w-full bg-void border-2 border-borderStr rounded-none p-4 text-[18px] font-body text-white placeholder-gray500 focus:outline-none focus:border-white caret-white resize-none mb-6 stepped-transition"><?php echo htmlspecialchars($text_to_speak); ?></textarea>
-                        
-                        <div class="flex">
-                            <!-- Tombol Primary: Pixel shadow, uppercase -->
-                            <button type="submit" class="bg-white text-void border-2 border-white font-label text-[18px] h-[48px] px-[24px] rounded-none uppercase pixel-shadow stepped-transition outline-none w-full md:w-auto">
-                                PROSES SUARA
+                <div class="grid grid-cols-1 gap-3">
+                    <?php foreach ($flashcards as $index => $card_text): ?>
+                        <form action="" method="POST" class="m-0">
+                            <input type="hidden" name="flashcard_text" value="<?php echo htmlspecialchars($card_text); ?>">
+                            <button type="submit" class="w-full text-left p-5 sys-nested hover:bg-white hover:border-[#050505] transition cursor-pointer">
+                                <span class="block font-label uppercase text-[#4B5563] mb-2">
+                                    KARTU <?php echo sprintf("%02d", $index + 1); ?>
+                                </span>
+                                <span class="block text-[#111827] text-sm sm:text-base leading-relaxed">
+                                    "<?php echo htmlspecialchars($card_text); ?>"
+                                </span>
                             </button>
-                        </div>
+                        </form>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+
+            <!-- Right Section: Custom Input & Result -->
+            <div class="lg:col-span-6 space-y-6">
+                <section class="sys-card space-y-4">
+                    <div class="border-b border-black/10 pb-3">
+                        <h2 class="font-display text-2xl font-semibold text-[#111827]">Input Manual</h2>
+                    </div>
+
+                    <form action="" method="POST" class="sys-nested p-5 space-y-4">
+                        <label for="custom_text" class="block font-label uppercase text-[#111827]">
+                            Teks Target
+                        </label>
+                        <textarea name="custom_text" id="custom_text" rows="4" placeholder="Ketik parameter teks..."
+                                  class="w-full bg-[#EDEDED] border border-black/15 rounded-[8px] p-4 text-sm text-[#111827] placeholder-[#4B5563] focus:outline-none focus:border-[#050505] resize-none transition"><?php echo htmlspecialchars($text_to_speak); ?></textarea>
+                        <button type="submit" class="font-label bg-[#050505] hover:bg-zinc-800 text-[#EDEDED] h-[44px] px-6 rounded-[8px] uppercase transition w-full sm:w-auto cursor-pointer">
+                            Proses Suara
+                        </button>
                     </form>
                 </section>
 
-                <!-- Audio Result Output -->
                 <?php if (!empty($message)): ?>
-                    <section>
+                    <section class="sys-card">
                         <?php if ($status === 'error'): ?>
-                            <!-- Status Error: border putus-putus -->
-                            <div class="border-2 border-dashed border-white p-6">
-                                <div class="flex items-start gap-4">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square" class="text-white shrink-0">
-                                        <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                                    </svg>
-                                    <p class="font-body text-[18px] text-white uppercase"><?php echo $message; ?></p>
-                                </div>
+                            <div class="sys-nested border-dashed border-[#050505] p-5 flex items-start gap-3">
+                                <span class="font-label px-2 py-0.5 rounded-full bg-[#050505] text-[#EDEDED] shrink-0">ERR</span>
+                                <p class="text-sm font-medium text-[#111827]"><?php echo $message; ?></p>
                             </div>
                         <?php else: ?>
-                            <!-- Status Success -->
-                            <div class="bg-surface border-2 border-borderDef p-6 md:p-8">
-                                <div class="flex items-center gap-4 mb-6">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square" class="text-white shrink-0">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    <p class="font-body text-[18px] text-white uppercase"><?php echo $message; ?></p>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="font-label px-2.5 py-1 rounded-full bg-[#050505] text-[#EDEDED]">OK</span>
+                                    <p class="text-sm font-semibold text-[#111827]"><?php echo $message; ?></p>
                                 </div>
 
                                 <?php if (!empty($audio_base64)): ?>
-                                    <div class="bg-void border-2 border-borderStr p-4">
-                                        <p class="text-gray300 font-mono text-[16px] leading-[1.5] mb-4 break-words">
-                                            > <?php echo htmlspecialchars($text_to_speak); ?>_
+                                    <div class="sys-nested p-4 space-y-3">
+                                        <p class="font-label text-[#4B5563] break-words">
+                                            &gt; <?php echo htmlspecialchars($text_to_speak); ?>
                                         </p>
-                                        <!-- Audio Player: difilter invert & grayscale agar tetap nge-blend di mode gelap -->
-                                        <audio controls autoplay class="w-full h-[40px] outline-none grayscale invert contrast-200">
+                                        <audio controls autoplay class="w-full h-[40px] outline-none">
                                             <source src="<?php echo $audio_base64; ?>" type="audio/mp3">
-                                            BROWSER TIDAK MENDUKUNG AUDIO.
+                                            Browser tidak mendukung audio.
                                         </audio>
                                     </div>
                                 <?php endif; ?>
@@ -238,7 +175,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?php endif; ?>
                     </section>
                 <?php endif; ?>
-
             </div>
         </main>
     </div>

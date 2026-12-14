@@ -3,14 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lexicon Creator - Snake</title>
+    <title>Kanvas Multimedia Snake — Latihan 8.1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=JetBrains+Mono:wght@600&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* =====================================================
-           Base Reset & Variables 
-           ===================================================== */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -20,16 +17,18 @@
         }
 
         :root {
-            --primary: #F97316;
-            --secondary: #000000;
-            --accent: #EA580C;
-            --background: #000000;
-            --surface: #191C21;
-            --text-primary: #FFFFFF;
-            --text-secondary: #A1A1AA;
-            --border: #27272A;
-            
-            --radius-card: 8px;
+            --primary: #050505;
+            --secondary: #EDEDED;
+            --accent: #050505;
+            --background: #E5E5E5;
+            --surface: #EDEDED;
+            --nested: #E2E2E2;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --border: rgba(5, 5, 5, 0.1);
+
+            --radius-card: 16px;
+            --radius-nested: 12px;
             --radius-control: 8px;
             --spacing-base: 8px;
             --spacing-gap: 16px;
@@ -37,22 +36,23 @@
         }
 
         body {
-            font-family: "Playfair Display", serif;
-            background: var(--background);
+            font-family: "Inter", sans-serif;
+            background-color: var(--background);
+            background-image: radial-gradient(rgba(5, 5, 5, 0.085) 1px, transparent 1px);
+            background-size: 16px 16px;
             color: var(--text-primary);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: var(--spacing-gap);
-            padding: 1.25rem 1rem;
+            gap: 20px;
+            padding: 28px 16px 48px;
             touch-action: manipulation;
             overflow-x: hidden;
             position: relative;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Canvas background animasi */
         #bgCanvas {
             position: fixed;
             inset: 0;
@@ -60,7 +60,7 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.6;
+            opacity: 0.08;
         }
 
         header, main, footer {
@@ -68,55 +68,54 @@
             z-index: 1;
         }
 
-        /* =====================================================
-           Title (centered)
-           ===================================================== */
         .site-header {
             width: 100%;
+            max-width: 720px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 20px 24px;
+            box-shadow: 0 10px 25px -15px rgba(5, 5, 5, 0.12);
             display: flex;
-            flex-direction: column;
             align-items: center;
-            text-align: center;
-            margin-bottom: 1rem;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         .arcade-title {
-            font-family: "Inter", sans-serif;
-            font-size: 64px;
-            font-weight: 500;
-            line-height: 1.04;
-            letter-spacing: -1px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 1.05;
             color: var(--text-primary);
         }
 
         .arcade-subtitle {
-            font-family: "JetBrains Mono", monospace;
-            margin-top: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
+            font-family: "Space Mono", monospace;
+            margin-top: 4px;
             font-size: 12px;
             font-weight: 600;
-            letter-spacing: 2px;
-            color: var(--primary);
+            color: var(--text-secondary);
             text-transform: uppercase;
         }
 
-        .arcade-subtitle::before,
-        .arcade-subtitle::after {
-            content: "";
-            width: 40px;
-            height: 1px;
-            background: var(--border);
+        .back-btn {
+            font-family: "Space Mono", monospace;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 10px 16px;
+            border-radius: var(--radius-control);
+            text-decoration: none;
+            transition: opacity 0.2s ease;
         }
+        .back-btn:hover { opacity: 0.85; }
 
-        /* Text colors */
         .primary-text { color: var(--primary); }
         .text-secondary { color: var(--text-secondary); }
 
-        /* =====================================================
-           Layout
-           ===================================================== */
         .layout {
             width: 100%;
             max-width: 720px;
@@ -132,18 +131,23 @@
             min-width: 0;
             display: flex;
             flex-direction: column;
-        }
-
-        .side-panel {
-            flex: 0 0 200px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-card);
-            padding: var(--spacing-gap);
+            padding: 20px;
+            box-shadow: 0 10px 25px -15px rgba(5, 5, 5, 0.12);
+        }
+
+        .side-panel {
+            flex: 0 0 220px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 1.2rem;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 25px -15px rgba(5, 5, 5, 0.12);
         }
 
         .panel-group {
@@ -153,24 +157,20 @@
         }
 
         .panel-title {
-            font-family: "JetBrains Mono", monospace;
-            font-size: 10px;
+            font-family: "Space Mono", monospace;
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
             color: var(--text-secondary);
         }
 
-        /* =====================================================
-           Button & Inputs Styling
-           ===================================================== */
         button {
-            background: var(--secondary);
+            background: var(--nested);
             color: var(--text-primary);
-            border: 1px solid var(--border);
-            padding: 0.6rem 0.8rem;
+            border: 1px solid rgba(5, 5, 5, 0.14);
+            padding: 0.55rem 0.75rem;
             border-radius: var(--radius-control);
-            font-family: "JetBrains Mono", monospace;
+            font-family: "Space Mono", monospace;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -185,8 +185,8 @@
         .side-panel button { width: 100%; }
 
         button:hover {
-            background: #27272A;
-            border-color: var(--text-secondary);
+            background: #FFFFFF;
+            border-color: var(--primary);
         }
 
         button:active {
@@ -199,9 +199,6 @@
             gap: 0.4rem;
         }
 
-        /* =====================================================
-           Tingkat kesulitan
-           ===================================================== */
         .diff-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -221,19 +218,16 @@
         }
 
         .diff-btn.active:hover {
-            background: var(--accent);
-            border-color: var(--accent);
+            background: #27272A;
+            border-color: #27272A;
         }
 
-        /* =====================================================
-           Volume slider
-           ===================================================== */
         .volume-row {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--secondary);
-            border: 1px solid var(--border);
+            background: var(--nested);
+            border: 1px solid rgba(5, 5, 5, 0.1);
             border-radius: var(--radius-control);
             padding: 0.5rem 0.7rem;
             color: var(--text-primary);
@@ -243,7 +237,7 @@
             flex: 0 0 auto;
             min-width: 2.5em;
             text-align: right;
-            font-family: "JetBrains Mono", monospace;
+            font-family: "Space Mono", monospace;
             font-size: 11px;
             color: var(--text-secondary);
         }
@@ -258,8 +252,8 @@
             background: linear-gradient(90deg,
                 var(--primary) 0%,
                 var(--primary) var(--fill, 60%),
-                var(--border) var(--fill, 60%),
-                var(--border) 100%);
+                rgba(5, 5, 5, 0.18) var(--fill, 60%),
+                rgba(5, 5, 5, 0.18) 100%);
         }
 
         input[type="range"]::-webkit-slider-thumb {
@@ -267,19 +261,16 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background: var(--text-primary);
+            background: var(--primary);
             cursor: pointer;
         }
 
-        /* =====================================================
-           Score Display Bar
-           ===================================================== */
         .score-bar {
             width: 100%;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-card);
-            padding: 0.8rem 1.25rem;
+            background: var(--nested);
+            border: 1px solid rgba(5, 5, 5, 0.08);
+            border-radius: var(--radius-nested);
+            padding: 0.75rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -292,30 +283,27 @@
         }
 
         .score-label {
-            font-family: "JetBrains Mono", monospace;
+            font-family: "Space Mono", monospace;
             font-size: 10px;
+            font-weight: 600;
             color: var(--text-secondary);
             text-transform: uppercase;
         }
 
         .score-value {
-            font-family: "Inter", sans-serif;
-            font-size: 24px;
-            font-weight: 500;
+            font-family: "Space Mono", monospace;
+            font-size: 22px;
+            font-weight: 700;
         }
 
-        /* =====================================================
-           Canvas Shell
-           ===================================================== */
         .canvas-wrapper {
             position: relative;
             width: 100%;
             aspect-ratio: 1 / 1;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-card);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-nested);
             overflow: hidden;
-            background: var(--secondary);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            background: #050505;
         }
 
         #gameCanvas {
@@ -324,15 +312,11 @@
             height: 100%;
         }
 
-        /* =====================================================
-           Overlay System
-           ===================================================== */
         .overlay {
             position: absolute;
             inset: 0;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(5, 5, 5, 0.86);
             backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -345,40 +329,40 @@
         .overlay.hidden { display: none; }
 
         .overlay h2 {
-            font-family: "Inter", sans-serif;
-            font-size: 24px;
-            font-weight: 500;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 30px;
+            font-weight: 600;
             margin-bottom: 0.5rem;
-            color: var(--text-primary);
+            color: #EDEDED;
         }
 
         .overlay p {
-            font-family: "Playfair Display", serif;
-            font-size: 16px;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            color: #D4D4D8;
+            margin-bottom: 1.25rem;
             max-width: 280px;
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         .btn-primary {
-            background: var(--primary);
-            color: var(--secondary);
+            background: #EDEDED;
+            color: #050505;
             border: none;
-            padding: 0.8rem 1.8rem;
-            font-size: 14px;
+            padding: 0.75rem 1.6rem;
+            font-size: 12px;
             width: auto !important;
         }
 
         .btn-primary:hover {
-            background: var(--accent);
+            background: #FFFFFF;
         }
 
         .btn-secondary {
             background: transparent;
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-            padding: 0.7rem 1.6rem;
+            color: #EDEDED;
+            border: 1px solid rgba(237, 237, 237, 0.3);
+            padding: 0.65rem 1.4rem;
             width: auto !important;
         }
 
@@ -393,32 +377,29 @@
         .pause-extra.hidden { display: none; }
 
         .final-score-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-card);
+            background: rgba(237, 237, 237, 0.08);
+            border: 1px solid rgba(237, 237, 237, 0.2);
+            border-radius: var(--radius-control);
             padding: 1rem;
             width: 100%;
             max-width: 240px;
-            margin-bottom: 1.5rem;
-            font-family: "JetBrains Mono", monospace;
+            margin-bottom: 1.25rem;
+            font-family: "Space Mono", monospace;
         }
 
         .final-score-row {
             display: flex;
             justify-content: space-between;
             font-size: 12px;
-            margin: 0.4rem 0;
-            color: var(--text-secondary);
+            margin: 0.35rem 0;
+            color: #D4D4D8;
         }
 
         .final-score-row span:last-child {
-            color: var(--text-primary);
-            font-weight: 600;
+            color: #FFFFFF;
+            font-weight: 700;
         }
 
-        /* =====================================================
-           Petunjuk keyboard
-           ===================================================== */
         .kbd-line {
             display: flex;
             flex-wrap: nowrap;
@@ -426,23 +407,20 @@
             justify-content: center;
             align-items: center;
             gap: 0.4rem;
-            font-family: "JetBrains Mono", monospace;
+            font-family: "Space Mono", monospace;
             font-size: 10px;
             color: var(--text-secondary);
             margin-top: 4px;
         }
 
         .kbd {
-            background: var(--secondary);
-            border: 1px solid var(--border);
+            background: var(--nested);
+            border: 1px solid rgba(5, 5, 5, 0.15);
             padding: 0.2rem 0.4rem;
             border-radius: 4px;
             color: var(--text-primary);
         }
 
-        /* =====================================================
-           Touch D-Pad
-           ===================================================== */
         .dpad-container {
             width: 100%;
             max-width: 140px;
@@ -454,11 +432,11 @@
 
         .dpad-btn {
             aspect-ratio: 1 / 1;
-            background: var(--secondary);
-            border: 1px solid var(--border);
+            background: var(--nested);
+            border: 1px solid rgba(5, 5, 5, 0.15);
             border-radius: var(--radius-control);
             padding: 0;
-            color: var(--text-secondary);
+            color: var(--text-primary);
         }
 
         .dpad-btn:active {
@@ -474,10 +452,10 @@
         }
 
         footer {
-            font-family: "JetBrains Mono", monospace;
+            font-family: "Space Mono", monospace;
             font-size: 11px;
             color: var(--text-secondary);
-            margin-top: 1rem;
+            margin-top: 0.5rem;
         }
 
         @media (max-width: 720px) {
@@ -490,18 +468,19 @@
                 max-width: 480px;
                 flex: none;
             }
-            .arcade-title { font-size: 48px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Animasi Background Kreator -->
     <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
     <header class="site-header">
-        <div class="arcade-title">Lexicon.</div>
-        <div class="arcade-subtitle">Snake Arcade</div>
+        <div>
+            <div class="arcade-subtitle">Latihan 8.1 • Kanvas Multimedia</div>
+            <div class="arcade-title">Snake Arcade</div>
+        </div>
+        <a href="../index.php" class="back-btn">← Wrapped</a>
     </header>
 
     <main class="layout">

@@ -3,30 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tetris Klasik — Lexicon Edition</title>
+    <title>Tetris Klasik Arcade — Latihan 10.1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* ==================== LEXICON FOR CREATORS DESIGN TOKENS ==================== */
         :root {
-            --color-primary: #F97316;
-            --color-primary-hover: #FB923C;
-            --color-accent: #EA580C;
-            --color-bg: #000000;
-            --color-surface: #191C21;
-            --color-surface-elevated: #21252C;
-            --color-text-primary: #FFFFFF;
-            --color-text-secondary: #A1A1AA;
-            --color-border: #27272A;
-            --color-border-strong: #3F3F46;
-            --color-danger: #F43F5E;
+            --color-primary: #050505;
+            --color-primary-hover: #27272A;
+            --color-accent: #050505;
+            --color-bg: #E5E5E5;
+            --color-surface: #EDEDED;
+            --color-surface-elevated: #E2E2E2;
+            --color-text-primary: #111827;
+            --color-text-secondary: #4B5563;
+            --color-border: rgba(5, 5, 5, 0.1);
+            --color-border-strong: rgba(5, 5, 5, 0.22);
+            --color-danger: #111827;
 
-            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-body: 'Playfair Display', Georgia, serif;
-            --font-mono: 'JetBrains Mono', monospace;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Space Mono', monospace;
 
-            --radius-card: 8px;
+            --radius-card: 16px;
+            --radius-nested: 12px;
             --radius-control: 8px;
             --radius-pill: 9999px;
         }
@@ -43,51 +43,28 @@
         body {
             font-family: var(--font-body);
             background-color: var(--color-bg);
+            background-image: radial-gradient(rgba(5, 5, 5, 0.085) 1px, transparent 1px);
+            background-size: 16px 16px;
             color: var(--color-text-primary);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
             position: relative;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* ==================== SUBTLE ARCHITECTURAL BACKGROUND LAYER ==================== */
-        .lexicon-grid-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                linear-gradient(to right, rgba(39, 39, 42, 0.28) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(39, 39, 42, 0.28) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black 30%, transparent 95%);
-            -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black 30%, transparent 95%);
+        .lexicon-grid-bg, .lexicon-ruler-strip {
+            display: none;
         }
 
-        .lexicon-ruler-strip {
-            width: 100%;
-            height: 6px;
-            background-image: repeating-linear-gradient(
-                to right,
-                var(--color-primary) 0px,
-                var(--color-primary) 2px,
-                transparent 2px,
-                transparent 24px
-            );
-            opacity: 0.75;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* ==================== TOP EDITORIAL NAVIGATION BAR ==================== */
         .topbar {
             position: relative;
             z-index: 2;
             width: 100%;
             border-bottom: 1px solid var(--color-border);
-            background-color: rgba(0, 0, 0, 0.92);
-            backdrop-filter: blur(10px);
+            background-color: rgba(237, 237, 237, 0.92);
+            backdrop-filter: blur(8px);
         }
 
         .topbar-inner {
@@ -107,41 +84,38 @@
         }
 
         .brand-mark {
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: var(--radius-control);
             background-color: var(--color-primary);
-            color: var(--color-bg);
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 1rem;
+            color: var(--color-surface);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            letter-spacing: -0.04em;
             flex-shrink: 0;
         }
 
         .brand-text {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 1px;
         }
 
         .brand-title {
             font-family: var(--font-display);
-            font-size: 1.05rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
+            font-size: 1.45rem;
+            font-weight: 600;
             color: var(--color-text-primary);
-            line-height: 1.1;
+            line-height: 1.05;
         }
 
         .brand-meta {
             font-family: var(--font-mono);
             font-size: 0.68rem;
             font-weight: 600;
-            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--color-text-secondary);
         }
@@ -149,34 +123,44 @@
         .topbar-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .status-pill {
             font-family: var(--font-mono);
             font-size: 0.68rem;
             font-weight: 600;
-            letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--color-primary);
-            background-color: rgba(249, 115, 22, 0.1);
-            border: 1px solid rgba(249, 115, 22, 0.35);
+            color: var(--color-text-primary);
+            background-color: var(--color-surface-elevated);
+            border: 1px solid var(--color-border);
             border-radius: var(--radius-pill);
             padding: 5px 12px;
         }
 
-        /* ==================== TOMBOL UMUM ==================== */
-        button.btn {
+        a.back-btn {
             font-family: var(--font-mono);
-            border: 1px solid var(--color-border);
+            background-color: var(--color-primary);
+            color: var(--color-surface);
             border-radius: var(--radius-control);
             padding: 9px 14px;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.16s ease;
+        }
+        a.back-btn:hover { opacity: 0.85; }
+
+        button.btn {
+            font-family: var(--font-mono);
+            border: 1px solid var(--color-border-strong);
+            border-radius: var(--radius-control);
+            padding: 9px 14px;
+            font-size: 0.72rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.16s ease;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -190,46 +174,31 @@
 
         button.btn-primary {
             background-color: var(--color-primary);
-            color: var(--color-bg);
+            color: var(--color-surface);
             border-color: var(--color-primary);
-            font-weight: 700;
-            box-shadow: 0 4px 18px rgba(249, 115, 22, 0.28);
         }
-
-        button.btn-primary:hover:not(:disabled) {
-            background-color: var(--color-accent);
-            border-color: var(--color-accent);
-            color: var(--color-text-primary);
-            transform: translateY(-1px);
-        }
-
-        button.btn-primary:active:not(:disabled) {
-            transform: translateY(1px);
-        }
+        button.btn-primary:hover:not(:disabled) { opacity: 0.88; }
 
         button.btn-secondary {
-            background-color: var(--color-surface);
+            background-color: var(--color-surface-elevated);
             color: var(--color-text-primary);
-            border-color: var(--color-border);
         }
-
         button.btn-secondary:hover:not(:disabled) {
+            background-color: #FFFFFF;
             border-color: var(--color-primary);
-            color: var(--color-primary);
         }
 
         button.btn-danger {
-            background-color: rgba(244, 63, 94, 0.1);
-            color: var(--color-danger);
-            border-color: rgba(244, 63, 94, 0.32);
+            background-color: var(--color-surface);
+            color: var(--color-text-primary);
+            border: 1px dashed var(--color-primary);
         }
-
         button.btn-danger:hover:not(:disabled) {
-            background-color: rgba(244, 63, 94, 0.2);
-            border-color: var(--color-danger);
+            background-color: var(--color-primary);
+            color: var(--color-surface);
+            border-style: solid;
         }
 
-        /* ==================== WORKBENCH 3-KOLOM ASIMETRIS ==================== */
         .workbench {
             position: relative;
             z-index: 1;
@@ -242,10 +211,9 @@
             grid-template-columns: minmax(250px, 300px) auto minmax(250px, 300px);
             align-items: start;
             justify-content: center;
-            gap: 28px;
+            gap: 24px;
         }
 
-        /* Kolom Kiri: Editorial & Telemetri Skor */
         .left-rail {
             display: flex;
             flex-direction: column;
@@ -253,39 +221,36 @@
         }
 
         .editorial-intro {
-            padding-bottom: 14px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--color-border);
         }
 
         .editorial-intro h1 {
             font-family: var(--font-display);
-            font-size: 2rem;
+            font-size: 2.35rem;
             font-weight: 600;
-            line-height: 1.08;
-            letter-spacing: -0.03em;
+            line-height: 1.04;
             color: var(--color-text-primary);
             margin-bottom: 8px;
         }
 
         .editorial-intro h1 span {
-            color: var(--color-primary);
+            font-style: italic;
         }
 
         .editorial-intro p {
             font-family: var(--font-body);
-            font-style: italic;
-            font-size: 1.05rem;
+            font-size: 0.9rem;
             line-height: 1.55;
             color: var(--color-text-secondary);
         }
 
-        /* Kartu Permukaan #191C21 sesuai Lexicon Design Token */
         .lexicon-card {
             background-color: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-card);
-            padding: 18px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            padding: 20px;
+            box-shadow: 0 10px 25px -15px rgba(5, 5, 5, 0.12);
         }
 
         .card-header-row {
@@ -300,7 +265,6 @@
             font-size: 0.72rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
             color: var(--color-text-secondary);
         }
 
@@ -308,11 +272,10 @@
             font-family: var(--font-mono);
             font-size: 0.64rem;
             font-weight: 600;
-            color: var(--color-primary);
-            background-color: rgba(249, 115, 22, 0.12);
-            border: 1px solid rgba(249, 115, 22, 0.28);
+            color: var(--color-surface);
+            background-color: var(--color-primary);
             border-radius: var(--radius-pill);
-            padding: 2px 8px;
+            padding: 2px 9px;
         }
 
         .score-hero-card {
@@ -321,44 +284,41 @@
 
         .info-value.highlight {
             font-family: var(--font-mono);
-            font-size: 2.15rem;
+            font-size: 2.1rem;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
             color: var(--color-text-primary);
             line-height: 1.1;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
-        /* Tabel Perbandingan Metrik Level & Baris */
         .metric-comparison {
             display: grid;
             grid-template-columns: 1fr 1fr;
             border-top: 1px solid var(--color-border);
-            padding-top: 14px;
-            gap: 12px;
+            padding-top: 12px;
+            gap: 10px;
         }
 
         .metric-cell {
-            background-color: var(--color-bg);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-control);
+            background-color: var(--color-surface-elevated);
+            border: 1px solid rgba(5, 5, 5, 0.08);
+            border-radius: var(--radius-nested);
             padding: 10px 12px;
         }
 
         .metric-cell .info-label {
             font-size: 0.65rem;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .metric-cell .info-value {
             font-family: var(--font-mono);
             font-size: 1.25rem;
             font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            color: var(--color-primary);
+            color: var(--color-text-primary);
         }
 
-        /* Panduan Keyboard Keycap */
         .controls-hint {
             display: flex;
             flex-direction: column;
@@ -373,26 +333,22 @@
             font-size: 0.72rem;
             color: var(--color-text-secondary);
             padding: 5px 0;
-            border-bottom: 1px dashed rgba(39, 39, 42, 0.85);
+            border-bottom: 1px dashed rgba(5, 5, 5, 0.14);
         }
 
-        .key-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
+        .key-row:last-child { border-bottom: none; padding-bottom: 0; }
 
         .keycap {
             font-family: var(--font-mono);
             font-size: 0.68rem;
             font-weight: 600;
             color: var(--color-text-primary);
-            background-color: var(--color-bg);
+            background-color: var(--color-surface-elevated);
             border: 1px solid var(--color-border-strong);
-            border-radius: 5px;
+            border-radius: 6px;
             padding: 2px 7px;
         }
 
-        /* Kolom Tengah: Papan Permainan Utama */
         .board-stage {
             display: flex;
             flex-direction: column;
@@ -405,28 +361,24 @@
             border: 1px solid var(--color-border);
             border-top: 3px solid var(--color-primary);
             border-radius: var(--radius-card);
-            padding: 10px;
-            box-shadow:
-                0 24px 64px rgba(0, 0, 0, 0.85),
-                0 0 0 1px rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            box-shadow: 0 10px 25px -15px rgba(5, 5, 5, 0.15);
             flex-shrink: 0;
         }
 
         canvas#tetrisCanvas {
             display: block;
-            border-radius: 4px;
-            background-color: var(--color-bg);
-            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background-color: #050505;
+            border: 2px solid #050505;
         }
 
-        /* Overlay Layar Mulai / Pause / Game Over */
         .overlay {
             position: absolute;
-            inset: 10px;
-            background: rgba(0, 0, 0, 0.91);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--color-border);
-            border-radius: 4px;
+            inset: 12px;
+            background: rgba(5, 5, 5, 0.88);
+            backdrop-filter: blur(6px);
+            border-radius: 8px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -434,28 +386,23 @@
             text-align: center;
             padding: 24px 18px;
             z-index: 10;
-            color: var(--color-text-primary);
-            transition: opacity 0.2s ease;
+            color: #EDEDED;
         }
 
-        .overlay.hidden {
-            display: none;
-        }
+        .overlay.hidden { display: none; }
 
         .overlay h2 {
             font-family: var(--font-display);
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: -0.02em;
-            color: var(--color-text-primary);
+            font-size: 1.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #EDEDED;
         }
 
         .overlay p {
             font-family: var(--font-body);
-            font-style: italic;
-            color: var(--color-text-secondary);
-            font-size: 1.05rem;
+            color: #D4D4D8;
+            font-size: 0.92rem;
             margin-bottom: 20px;
             line-height: 1.5;
         }
@@ -464,15 +411,19 @@
             font-family: var(--font-mono);
             font-size: 0.95rem;
             font-weight: 700;
-            color: var(--color-primary);
-            background-color: var(--color-surface);
-            border: 1px solid rgba(249, 115, 22, 0.4);
+            color: #050505;
+            background-color: #EDEDED;
             border-radius: var(--radius-pill);
-            padding: 6px 14px;
+            padding: 6px 16px;
             margin-bottom: 18px;
         }
 
-        /* Kolom Kanan: Antrean Bidak & Kontrol Taktil */
+        .overlay button.btn-primary {
+            background-color: #EDEDED;
+            color: #050505;
+            border-color: #EDEDED;
+        }
+
         .right-rail {
             display: flex;
             flex-direction: column;
@@ -480,9 +431,9 @@
         }
 
         .next-viewport {
-            background-color: var(--color-bg);
+            background-color: #050505;
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-control);
+            border-radius: var(--radius-nested);
             padding: 12px;
             display: flex;
             align-items: center;
@@ -491,10 +442,9 @@
 
         canvas#nextCanvas {
             display: block;
-            background-color: var(--color-bg);
+            background-color: #050505;
         }
 
-        /* Kontrol Sentuh / Klik Terintegrasi */
         .touch-controls {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -504,12 +454,12 @@
 
         .touch-btn {
             font-family: var(--font-mono);
-            background-color: var(--color-bg);
-            border: 1px solid var(--color-border);
+            background-color: var(--color-surface-elevated);
+            border: 1px solid rgba(5, 5, 5, 0.14);
             color: var(--color-text-primary);
             border-radius: var(--radius-control);
             padding: 12px 8px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             display: flex;
             flex-direction: column;
@@ -517,17 +467,15 @@
             justify-content: center;
             gap: 4px;
             cursor: pointer;
-            transition: background-color 0.1s, border-color 0.1s, transform 0.08s;
+            transition: all 0.1s;
         }
 
         .touch-btn:hover {
-            border-color: var(--color-border-strong);
-            background-color: var(--color-surface-elevated);
+            border-color: var(--color-primary);
+            background-color: #FFFFFF;
         }
 
         .touch-btn:active {
-            background-color: rgba(249, 115, 22, 0.15);
-            border-color: var(--color-primary);
             transform: scale(0.97);
         }
 
@@ -539,7 +487,6 @@
 
         .touch-btn span.label {
             font-size: 0.66rem;
-            letter-spacing: 0.08em;
             color: var(--color-text-secondary);
             text-transform: uppercase;
         }
@@ -549,31 +496,17 @@
             padding: 12px 10px;
             background-color: var(--color-primary);
             border-color: var(--color-primary);
-            color: var(--color-bg);
+            color: var(--color-surface);
             flex-direction: row;
             gap: 8px;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.06em;
             text-transform: uppercase;
-            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.25);
         }
 
-        .touch-btn.hard-drop span.icon {
-            color: var(--color-bg);
-        }
+        .touch-btn.hard-drop span.icon { color: var(--color-surface); }
+        .touch-btn.hard-drop:hover { opacity: 0.88; background-color: var(--color-primary); }
 
-        .touch-btn.hard-drop:hover {
-            background-color: var(--color-accent);
-            border-color: var(--color-accent);
-            color: var(--color-text-primary);
-        }
-
-        .touch-btn.hard-drop:hover span.icon {
-            color: var(--color-text-primary);
-        }
-
-        /* ==================== RESPONSIVE ADJUSTMENTS ==================== */
         @media (max-width: 920px) {
             .workbench {
                 grid-template-columns: 1fr;
@@ -581,143 +514,34 @@
                 padding: 18px 14px 28px;
                 gap: 14px;
             }
-
-            .editorial-intro,
-            .keycap-card,
-            .status-pill {
-                display: none;
-            }
-
-            .left-rail {
-                order: 1;
-            }
-
-            .board-stage {
-                order: 2;
-            }
-
-            .right-rail {
-                order: 3;
-            }
-
-            .score-hero-card {
-                padding: 12px 14px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 12px;
-            }
-
-            .score-hero-card .card-header-row {
-                margin-bottom: 2px;
-            }
-
-            .score-hero-card .card-tag {
-                display: none;
-            }
-
-            .info-value.highlight {
-                font-size: 1.45rem;
-                margin-bottom: 0;
-            }
-
-            .metric-comparison {
-                border-top: none;
-                padding-top: 0;
-                gap: 8px;
-            }
-
-            .metric-cell {
-                padding: 6px 10px;
-            }
-
-            .metric-cell .info-value {
-                font-size: 1.05rem;
-            }
-
-            .right-rail {
-                display: grid;
-                grid-template-columns: 112px 1fr;
-                align-items: stretch;
-                gap: 10px;
-            }
-
-            .next-card {
-                padding: 10px;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-            }
-
-            .next-card .card-tag {
-                display: none;
-            }
-
-            .next-viewport {
-                padding: 4px;
-            }
-
-            .pad-card {
-                padding: 10px;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-            }
-
-            .pad-card .card-header-row {
-                display: none;
-            }
-
-            .touch-controls {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 6px;
-            }
-
-            .touch-btn {
-                padding: 9px 4px;
-            }
-
-            .touch-btn.hard-drop {
-                grid-column: span 4;
-                padding: 10px 8px;
-            }
+            .editorial-intro, .keycap-card, .status-pill { display: none; }
+            .left-rail { order: 1; }
+            .board-stage { order: 2; }
+            .right-rail { order: 3; display: grid; grid-template-columns: 112px 1fr; align-items: stretch; gap: 10px; }
+            .score-hero-card { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+            .score-hero-card .card-header-row { margin-bottom: 2px; }
+            .score-hero-card .card-tag, .next-card .card-tag, .pad-card .card-header-row { display: none; }
+            .info-value.highlight { font-size: 1.45rem; margin-bottom: 0; }
+            .metric-comparison { border-top: none; padding-top: 0; gap: 8px; }
+            .metric-cell { padding: 6px 10px; }
+            .metric-cell .info-value { font-size: 1.05rem; }
+            .next-card { padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+            .next-viewport { padding: 4px; }
+            .pad-card { padding: 10px; display: flex; flex-direction: column; justify-content: center; }
+            .touch-controls { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+            .touch-btn { padding: 9px 4px; }
+            .touch-btn.hard-drop { grid-column: span 4; padding: 10px 8px; }
         }
 
         @media (max-width: 560px) {
-            .topbar-inner {
-                padding: 10px 14px;
-            }
-
-            .brand-title {
-                font-size: 0.92rem;
-            }
-
-            .brand-meta {
-                display: none;
-            }
-
-            button.btn {
-                padding: 7px 10px;
-                font-size: 0.68rem;
-            }
-
-            .board-container {
-                padding: 7px;
-            }
-
-            .overlay {
-                inset: 7px;
-                padding: 16px 12px;
-            }
-
-            .right-rail {
-                grid-template-columns: 96px 1fr;
-            }
-
-            canvas#nextCanvas {
-                width: 72px;
-                height: 72px;
-            }
+            .topbar-inner { padding: 10px 14px; }
+            .brand-title { font-size: 1.2rem; }
+            .brand-meta { display: none; }
+            button.btn, a.back-btn { padding: 7px 10px; font-size: 0.68rem; }
+            .board-container { padding: 7px; }
+            .overlay { inset: 7px; padding: 16px 12px; }
+            .right-rail { grid-template-columns: 96px 1fr; }
+            canvas#nextCanvas { width: 72px; height: 72px; }
         }
     </style>
 </head>
@@ -730,10 +554,10 @@
     <header class="topbar">
         <div class="topbar-inner">
             <div class="brand-lockup">
-                <div class="brand-mark">L</div>
+                <div class="brand-mark">10</div>
                 <div class="brand-text">
-                    <span class="brand-title">Lexicon Tetris</span>
-                    <span class="brand-meta">Spatial Puzzle Studio // 10×20 Matrix</span>
+                    <span class="brand-title">Tetris Klasik</span>
+                    <span class="brand-meta">Latihan 10.1 // 10×20 Matrix</span>
                 </div>
             </div>
 
@@ -741,6 +565,7 @@
                 <span class="status-pill">7-Bag Engine</span>
                 <button id="pauseBtn" class="btn btn-secondary" disabled>Jeda (P)</button>
                 <button id="restartBtn" class="btn btn-danger">Ulangi</button>
+                <a href="../index.php" class="back-btn">← Wrapped</a>
             </div>
         </div>
     </header>

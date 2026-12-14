@@ -130,7 +130,7 @@ $modules = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JCM Wrapped 2026 — Apep | System Aggregation Edition</title>
+    <title>JCM Wrapped 2026 — Afif | System Aggregation Edition</title>
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -288,7 +288,7 @@ $modules = [
         <div class="animate-marquee font-label uppercase tracking-wider">
             <span class="mx-4">■ JARINGAN CERDAS MULTIMEDIA 2026 WRAPPED</span>
             <span class="mx-4">/</span>
-            <span class="mx-4">CREATOR: APEP</span>
+            <span class="mx-4">CREATOR: AFIF</span>
             <span class="mx-4">/</span>
             <span class="mx-4">11 MODUL PRAKTIKUM</span>
             <span class="mx-4">/</span>
@@ -296,7 +296,7 @@ $modules = [
             <span class="mx-4">/</span>
             <span class="mx-4">■ JARINGAN CERDAS MULTIMEDIA 2026 WRAPPED</span>
             <span class="mx-4">/</span>
-            <span class="mx-4">CREATOR: APEP</span>
+            <span class="mx-4">CREATOR: AFIF</span>
             <span class="mx-4">/</span>
             <span class="mx-4">11 MODUL PRAKTIKUM</span>
             <span class="mx-4">/</span>
@@ -316,7 +316,7 @@ $modules = [
                     <span class="font-display text-xl font-semibold tracking-tight text-[#111827] block leading-none">
                         JCM Wrapped
                     </span>
-                    <span class="font-label text-[10px] text-[#4B5563] uppercase">APEP // ARCHIVE</span>
+                    <span class="font-label text-[10px] text-[#4B5563] uppercase">AFIF // ARCHIVE</span>
                 </div>
             </a>
 
@@ -361,7 +361,7 @@ $modules = [
                 </h1>
 
                 <p class="font-body text-base sm:text-lg text-[#4B5563] max-w-xl leading-[1.6]">
-                    Dari baris PHP pertama, deteksi objek <strong class="text-[#111827] font-semibold">Vision AI</strong>, alunan lagu <strong class="text-[#111827] font-semibold">LANY</strong> di Webamp, hingga sistem manajemen aset multimedia cloud milik <span class="text-[#111827] font-semibold border-b border-[#050505]">Apep</span>.
+                    Dari baris PHP pertama, deteksi objek <strong class="text-[#111827] font-semibold">Vision AI</strong>, alunan lagu <strong class="text-[#111827] font-semibold">LANY</strong> di Webamp, hingga sistem manajemen aset multimedia cloud milik <span class="text-[#111827] font-semibold border-b border-[#050505]">Afif</span>.
                 </p>
 
                 <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -714,7 +714,7 @@ $modules = [
 
                     <div class="py-6 border-b border-current/15">
                         <span class="font-label uppercase opacity-70 block mb-1">CREATOR</span>
-                        <h3 class="font-display text-5xl tracking-tight">Apep</h3>
+                        <h3 class="font-display text-5xl tracking-tight">Afif</h3>
                         <p class="font-label mt-1.5 opacity-80">JARINGAN CERDAS MULTIMEDIA</p>
                     </div>
 
@@ -753,7 +753,7 @@ $modules = [
     <!-- Footer -->
     <footer class="relative z-10 border-t border-black/10 py-10 bg-[#E5E5E5]/70 backdrop-blur-xs">
         <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-label text-[#4B5563]">
-            <span>JCM WRAPPED 2026 — APEP</span>
+            <span>JCM WRAPPED 2026 — Afif Addiba Saragih</span>
             <span>SYSTEM AGGREGATION EDITION • PHP 8 &amp; SUPABASE</span>
         </div>
     </footer>
@@ -767,7 +767,7 @@ $modules = [
                 <div class="grid grid-cols-6 gap-1.5 mb-4" id="modal-progress-bars"></div>
                 <div class="flex items-center justify-between">
                     <span class="font-label uppercase px-3 py-1 rounded-full border border-current/20">
-                        APEP • JCM WRAPPED
+                        AFIF • JCM WRAPPED
                     </span>
                     <button type="button" onclick="closeStoryModal()"
                             class="w-9 h-9 rounded-[8px] border border-current/25 hover:opacity-80 font-label flex items-center justify-center cursor-pointer">
@@ -918,7 +918,7 @@ $modules = [
                 dark: true,
                 kicker: 'SLIDE 01 / 06 • THE OPENER',
                 title: '11 Modul.<br>1 Semester.<br>Zero Skip.',
-                desc: 'Dari skrip PHP pertama di Latihan 1.1 hingga deployment cloud di Latihan 11.1, semua tuntas dikerjakan oleh Apep.',
+                desc: 'Dari skrip PHP pertama di Latihan 1.1 hingga deployment cloud di Latihan 11.1, semua tuntas dikerjakan oleh Afif.',
                 badge: 'JCM 2026 RECAP'
             },
             {
@@ -959,7 +959,7 @@ $modules = [
                 kicker: 'SLIDE 06 / 06 • WRAPPED COMPLETE',
                 title: 'Siap Eksplor<br>Semua Karya?',
                 desc: 'Pilih modul mana pun di halaman landing page atau langsung uji aplikasi CRUD utama di Latihan 11.1.',
-                badge: 'APEP • 2026'
+                badge: 'AFIF • 2026'
             }
         ];
 
